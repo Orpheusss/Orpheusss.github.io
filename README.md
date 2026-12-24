@@ -1,2 +1,33 @@
-# Orpheusss.github.io
-Wenjun Xu (徐闻君) — Brand Strategy, IMC &amp; AIGC Portfolio
+# 徐闻君 Wenjun Xu · 品牌传播与整合营销作品集工程
+
+面向 **4A / 公关营销 Agency、出海及消费品牌市场部、大厂品牌部** 实习求职的双载体 × 双美学风格作品集。
+
+## 已产出的直接可用文件
+
+- **风格 A · 4A 编辑杂志版 PDF（含暗调影院配乐专章）**：`output/徐闻君_作品集_4A编辑杂志版.pdf`（13 页 16:9，约 2.6 MB）
+- **风格 B · 瑞士策略网格版 PDF（贴合简历深藏青/赤陶红）**：`output/徐闻君_作品集_瑞士策略网格版.pdf`（13 页 16:9，约 1.4 MB）
+- **互动网页版作品集**：`index.html`（支持实时切换双风格、播放 4 支 AI 配乐电影原片、体验 BYD 3 年省油/减碳计算器）
+
+## 本地启动互动网页版
+
+在当前目录打开终端运行：
+
+```bash
+node scripts/serve.mjs
+```
+
+然后用浏览器访问：
+- 互动网页版：`http://127.0.0.1:4173/`
+- 16:9 风格 A 幻灯片：`http://127.0.0.1:4173/deck.html?theme=editorial`
+- 16:9 风格 B 幻灯片：`http://127.0.0.1:4173/deck.html?theme=swiss`
+
+## 后续维护与更新指南
+
+1. **修改文案、联系方式或补充温州都市报 / 小红书内容**：
+   - 所有文案与结构均集中在单一数据源 `data/portfolio-data.js`。修改后，网页版与两份 PDF 会同步更新。
+2. **重新导出两份 16:9 高清 PDF**：
+   ```bash
+   node scripts/export-pdfs.mjs
+   ```
+3. **上线部署到公网（免费）**：
+   - 本工程零构建依赖（纯静态 HTML/CSS/JS + 音视频素材），可直接拖入 **Vercel**、**Netlify** 或推送至 **GitHub Pages** 获取公网链接，放进简历与 PDF 封底即可供面试官直接播放视频。

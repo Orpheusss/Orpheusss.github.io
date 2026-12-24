@@ -1,0 +1,354 @@
+/* Strict 16:9 Presentation Deck Styles (1440px × 810px exact per slide) */
+
+@page {
+  size: 1440px 810px;
+  margin: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #23262B;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.deck-toolbar {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  background: rgba(15, 18, 24, 0.88);
+  padding: 8px 12px;
+  border-radius: 99px;
+  backdrop-filter: blur(8px);
+}
+
+.deck-toolbar a,
+.deck-toolbar button {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 99px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.deck-toolbar a.active,
+.deck-toolbar button:hover {
+  background: #FFFFFF;
+  color: #111111;
+}
+
+.deck-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 0 60px;
+}
+
+.slide {
+  width: 1440px;
+  height: 810px;
+  background: var(--bg);
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+  padding: 46px 60px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  page-break-after: always;
+  break-after: page;
+}
+
+.slide:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Cinema dark slides in Editorial mode; light crisp in Swiss mode */
+.slide.cinema {
+  background: var(--cinema-bg);
+  color: var(--cinema-ink);
+}
+
+.slide.cinema .kicker {
+  color: var(--cinema-accent);
+}
+
+.slide.cinema .s-footer {
+  border-top-color: var(--cinema-border);
+  color: var(--cinema-ink-muted);
+}
+
+/* Swiss grid top accent bar */
+[data-theme='swiss'] .slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #1E3A5F 0%, #1E3A5F 76%, #C05640 76%, #C05640 100%);
+}
+
+/* Header & Footer inside each slide */
+.s-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.slide.cinema .s-head {
+  border-bottom-color: var(--cinema-border);
+}
+
+.s-title {
+  font-family: var(--heading-font);
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin-top: 5px;
+}
+
+.s-subtitle {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+}
+
+.slide.cinema .s-subtitle {
+  color: var(--cinema-ink-sec);
+}
+
+.s-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 0;
+  min-height: 0;
+}
+
+.s-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+/* Slide Utility Grids */
+.s-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.s-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.s-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.s-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.slide.cinema .s-card {
+  background: var(--cinema-surface);
+  border-color: var(--cinema-border);
+  color: var(--cinema-ink);
+}
+
+.s-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.s-text {
+  font-size: 12.6px;
+  line-height: 1.54;
+  color: var(--ink-secondary);
+}
+
+.slide.cinema .s-text {
+  color: var(--cinema-ink-sec);
+}
+
+/* Cover Slide (P01) */
+.cover-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.45fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.cover-name {
+  font-family: var(--heading-font);
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin: 14px 0 12px;
+}
+
+.cover-name span {
+  display: block;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-top: 6px;
+}
+
+.cover-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 26px 28px;
+}
+
+.cover-meta-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.cover-meta-line:last-child {
+  border-bottom: 0;
+}
+
+/* DAW Track Visualization (P08) */
+.daw-box {
+  background: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  border-radius: var(--radius-md);
+  padding: 15px 18px;
+}
+
+.daw-track-row {
+  display: grid;
+  grid-template-columns: 195px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+.daw-track-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--cinema-ink-sec);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.daw-lane {
+  position: relative;
+  height: 16px;
+  background: var(--cinema-surface-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.daw-clip {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cinema-accent), color-mix(in srgb, var(--cinema-accent) 68%, #FFFFFF));
+  opacity: 0.88;
+}
+
+.daw-gap-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(248, 113, 113, 0.28),
+    rgba(248, 113, 113, 0.28) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border-left: 1.5px dashed #F87171;
+  border-right: 1.5px dashed #F87171;
+}
+
+/* Cue cards on P07 */
+.cue-slide-card {
+  background: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cue-slide-card img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  display: block;
+}
+
+.cue-slide-body {
+  padding: 12px 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Print Rules */
+@media print {
+  html,
+  body {
+    background: transparent !important;
+  }
+  .deck-toolbar {
+    display: none !important;
+  }
+  .deck-canvas {
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+  .slide {
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}
