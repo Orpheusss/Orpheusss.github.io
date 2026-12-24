@@ -513,8 +513,8 @@ function buildAppHtml() {
           <div class="mono" style="font-size:14px;font-weight:700;color:var(--accent);">${profile.email}</div>
           <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">${profile.phoneMasked}</div>
           <div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
-            <a class="deck-link" href="${profile.pdfEditorial}" download>下载 4A 编辑杂志版 PDF ↓</a>
-            <a class="deck-link" href="${profile.pdfSwiss}" download>下载瑞士策略网格版 PDF ↓</a>
+            <a class="deck-link" href="${profile.pdfEditorial}" download>下载 16:9 高清 PDF 作品集 ↓</a>
+            <a class="deck-link" href="deck.html" target="_blank">16:9 幻灯片在线预览 ↗</a>
           </div>
         </div>
       </div>
@@ -525,26 +525,7 @@ function buildAppHtml() {
 // Mount app
 document.getElementById('app').innerHTML = buildAppHtml();
 
-// 1. Theme Switcher
-const rootEl = document.documentElement;
-const themeBtns = document.querySelectorAll('[data-set-theme]');
-const deckPreviewLink = document.getElementById('deckPreviewLink');
-const pdfDownloadLink = document.getElementById('pdfDownloadLink');
-
-function setTheme(theme) {
-  rootEl.setAttribute('data-theme', theme);
-  themeBtns.forEach((b) => b.classList.toggle('active', b.dataset.setTheme === theme));
-  deckPreviewLink.href = `deck.html?theme=${theme}`;
-  if (pdfDownloadLink) {
-    pdfDownloadLink.href = theme === 'swiss' ? D.profile.pdfSwiss : D.profile.pdfEditorial;
-  }
-}
-
-themeBtns.forEach((btn) => {
-  btn.addEventListener('click', () => setTheme(btn.dataset.setTheme));
-});
-
-// 2. Interactive BYD 3-Year Savings & CO2 Calculator
+// 1. Interactive BYD 3-Year Savings & CO2 Calculator
 const kmSlider = document.getElementById('kmSlider');
 const petrolSlider = document.getElementById('petrolSlider');
 const elecSlider = document.getElementById('elecSlider');

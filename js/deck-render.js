@@ -1,19 +1,7 @@
 import { PORTFOLIO_DATA as D } from '../data/portfolio-data.js';
 
-const params = new URLSearchParams(window.location.search);
-const theme = params.get('theme') === 'swiss' ? 'swiss' : 'editorial';
-document.documentElement.setAttribute('data-theme', theme);
-document.title =
-  theme === 'swiss'
-    ? '徐闻君_作品集_瑞士策略网格版'
-    : '徐闻君_作品集_4A编辑杂志版';
-
-const btnEd = document.getElementById('btnEditorial');
-const btnSw = document.getElementById('btnSwiss');
-if (btnEd && btnSw) {
-  btnEd.classList.toggle('active', theme === 'editorial');
-  btnSw.classList.toggle('active', theme === 'swiss');
-}
+document.documentElement.setAttribute('data-theme', 'editorial');
+document.title = '徐闻君_作品集_4A编辑杂志版';
 
 function slideFooter(pageNum, sectionLabel) {
   return `
@@ -123,7 +111,7 @@ function buildDeckSlides() {
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <span class="kicker">PORTFOLIO 2026 · BRAND STRATEGY · IMC · AIGC WORKFLOW</span>
         <span class="mono" style="font-size:11px;color:var(--ink-muted);">
-          ${theme === 'swiss' ? 'EDITION B · SWISS STRATEGY GRID' : 'EDITION A · EDITORIAL × CINEMA'}
+          SELECTED WORKS · 2026
         </span>
       </div>
 
@@ -291,7 +279,7 @@ function buildDeckSlides() {
       </header>
 
       <div class="s-body">
-        <div style="background:${theme === 'swiss' ? '#1E3A5F' : '#161614'};color:#FFFFFF;border-radius:var(--radius-md);padding:20px 26px;display:grid;grid-template-columns:1.05fr 1.35fr;gap:24px;align-items:center;">
+        <div style="background:#161614;color:#FFFFFF;border-radius:var(--radius-md);padding:20px 26px;display:grid;grid-template-columns:1.05fr 1.35fr;gap:24px;align-items:center;">
           <div>
             <div class="mono" style="font-size:10.5px;letter-spacing:0.12em;color:#FDE68A;">BIG IDEA &amp; CORE TAGLINE</div>
             <div style="font-family:var(--font-serif);font-size:30px;font-weight:700;line-height:1.15;margin-top:6px;">${byd.bigIdea.headline}</div>
@@ -746,7 +734,7 @@ function buildDeckSlides() {
                 ${profile.websiteUrl}
               </a>
               <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">
-                支持手机/电脑免下载直接观看 4 支 AI 配乐视频 &amp; 切换双风格
+                支持手机/电脑免下载直接观看 4 支 AI 配乐视频 &amp; 交互计算器
               </div>
             </div>
           </div>

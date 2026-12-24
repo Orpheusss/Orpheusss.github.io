@@ -20,7 +20,6 @@ export const PORTFOLIO_DATA = {
     scoringUrl: 'https://orpheusss.github.io/#case-scoring',
     qrImage: 'assets/images/qr-portfolio.svg',
     pdfEditorial: 'output/徐闻君_作品集_4A编辑杂志版.pdf',
-    pdfSwiss: 'output/徐闻君_作品集_瑞士策略网格版.pdf',
     targetRoles: ['4A / 公关营销 Agency', '出海及消费品牌市场部', '互联网大厂品牌部'],
     coreCourses: [
       'Approaches to Qualitative Media Research (78)',
