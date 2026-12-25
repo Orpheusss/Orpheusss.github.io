@@ -1288,14 +1288,14 @@ function buildDeckSlides() {
           </p>
 
           <div class="qr-folio-card">
-            <img src="${profile.qrImage}" alt="Interactive Portfolio QR Code" />
+            <img src="${profile.qrImage}" alt="Interactive Folio QR Code" />
             <div>
-              <div class="kicker" style="margin-bottom:4px;">ONLINE INTERACTIVE PORTFOLIO · 扫码直达</div>
-              <a href="${profile.websiteUrl}" target="_blank" class="mono" style="font-size:15.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-position:from-font;text-underline-offset:4px;">
-                ${profile.websiteUrl}
+              <div class="kicker" style="margin-bottom:4px;">ONLINE INTERACTIVE FOLIO · 扫码直达互动版</div>
+              <a href="${profile.folioUrl}" target="_blank" class="mono" style="font-size:13.8px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-position:from-font;text-underline-offset:4px;">
+                ${profile.folioUrl}
               </a>
               <div style="font-size:12px;color:var(--ink-muted);margin-top:5px;">
-                手机 / 电脑免下载直看 4 支 AI 配乐原片与交互计算器
+                扫码直达 Folio 互动网页版，免下载直看 4 支 AI 配乐原片与交互计算器
               </div>
             </div>
           </div>

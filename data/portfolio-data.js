@@ -17,6 +17,7 @@ export const PORTFOLIO_DATA = {
     phone: '138-6776-8585',
     phoneMasked: '138-****-8585（投递 PDF 版附完整号码）',
     websiteUrl: 'https://orpheusss.github.io/',
+    folioUrl: 'https://orpheusss.github.io/folio.html',
     scoringUrl: 'https://orpheusss.github.io/#case-scoring',
     qrImage: 'assets/images/qr-portfolio.svg',
     pdfEditorial: 'output/徐闻君_作品集_4A编辑杂志版.pdf',
