@@ -1,27 +1,23 @@
 /* Folio — Infinite-Loop Portfolio Reel & Shared-Element FLIP
-   Built strictly to folio.md numeric constants & pixel-perfect FLIP rules. */
+   Unified Apple Porcelain Studio × Online Artistic Typography System */
 
-@font-face {
-  font-family: 'Geist Variable';
-  src: url('../vendor/geist-variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=ZCOOL+XiaoWei&display=swap');
 
 :root {
-  --background: #F6F4EF;
-  --foreground: #141413;
-  --muted: #8C867C;
-  --subtle: #E9E4DB;
+  --background: #F5F5F7;
+  --foreground: #1D1D1F;
+  --muted: #6E6E73;
+  --subtle: #EBEBF0;
   --surface: #FFFFFF;
-  --border: #DDD7CB;
-  --accent: #D94E2A;
-  --accent-soft: rgba(217, 78, 42, 0.10);
+  --border: rgba(29, 29, 31, 0.11);
+  --accent: #E5482E;
+  --accent-2: #0071E3;
+  --accent-soft: rgba(229, 72, 46, 0.10);
 
-  --font-display: 'Geist Variable', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
-  --font-sans: 'Geist Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', system-ui, sans-serif;
-  --font-mono: 'Cascadia Mono', 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+  --font-display: 'Syne', 'ZCOOL XiaoWei', 'Noto Serif SC', sans-serif;
+  --font-editorial: 'Instrument Serif', 'ZCOOL XiaoWei', 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans SC', ui-monospace, monospace;
 }
 
 *,

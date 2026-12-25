@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BriefLens AI · 4A 英文行业研报速读与可溯源 IMC 洞察 Agent</title>
+  <link rel="stylesheet" href="../shared/apple-studio.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="apple-nav" aria-label="BriefLens AI 导航">
+    <a href="../index.html" class="nav-brand">
+      <span class="nav-brand-dot"></span>
+      <span>BriefLens AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="../../index.html">← 返回作品集</a>
+      <a href="../index.html">Agent Studio</a>
+      <a href="../brandpulse/">BrandPulse AI</a>
+      <a href="#studio" class="active">BriefLens AI</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" id="blEngineBtn" class="engine-status-pill" aria-label="配置 API 推理引擎">
+        <span id="blEngineStatus">DEMO · LOCAL RAG</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- APPLE PORCELAIN LIGHT STUDIO HERO -->
+  <header class="hero-stage light-stage">
+    <div class="container">
+      <div class="bl-hero-grid">
+        <div>
+          <div class="eyebrow" style="color:var(--apple-blue); margin-bottom:12px;">PRODUCT 02 · GROUNDED DOCUMENT RAG × ZERO-HALLUCINATION VERIFIER</div>
+          <h1 class="hero-display-title hero-gradient-dark">
+            BriefLens <span class="editorial-italic" style="color:var(--apple-blue); -webkit-text-fill-color:var(--apple-blue);">AI</span>
+          </h1>
+          <p class="hero-subline" style="margin-top:14px;">
+            面向 4A 策略团队与出海品牌研究者的英文行业研报速读 Agent——自动为原文注入 <code>[Pxx-§x]</code> 段落锚点，输出可<strong>一键回溯高亮原句</strong>的 SWOT、受众画像与 SOEP 行动 Brief，内置严格拒答护栏杜绝大模型瞎编市占率。
+          </p>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+          <a href="#studio" class="pill-btn pill-btn-primary">打开双栏溯源工作台 ↓</a>
+          <a href="../artifacts/brieflens/dify/brieflens-workflow.yml" download class="pill-btn pill-btn-ghost">下载 Dify DSL YAML</a>
+        </div>
+      </div>
+
+      <div class="hero-media-frame">
+        <video autoplay muted loop playsinline poster="../assets/brieflens-hero.png" id="blHeroVideo">
+          <source src="../assets/brieflens-hero.mp4" type="video/mp4" />
+        </video>
+        <img src="../assets/brieflens-hero.png" alt="BriefLens AI 苹果极简水晶透镜与编辑纸页视觉" style="z-index:0;" />
+        <div class="hero-media-overlay" style="z-index:2;">
+          <div>
+            <div class="eyebrow" style="color:var(--apple-blue);">DETERMINISTIC CITATION ANCHORING · ENGLISH → 4A BRIEF</div>
+            <div style="font-size:15px; font-weight:600; color:var(--ink); margin-top:4px;">
+              点击任意引用标签即平滑跳转高亮英文原句 · 支持拖拽上传自定义文档 · 15 题抗幻觉 Eval
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="tag-chip blue">Faithfulness Verifier</span>
+            <span class="tag-chip">One-Click Markdown Export</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="studio" class="section-pad">
+    <div class="container">
+      <div class="bl-top-bar">
+        <div>
+          <div class="eyebrow">SPLIT-SCREEN RESEARCH STUDIO</div>
+          <h2 style="font-family:var(--font-display); font-size:clamp(24px,3vw,32px); letter-spacing:-0.03em; margin-top:4px;">
+            英文研报原文锚点 × 4A 策略转译与忠实度核查
+          </h2>
+        </div>
+        <div class="segmented-control" role="tablist" aria-label="BriefLens 右栏视图切换">
+          <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-bl-tab="brief">01 核心洞察与引用</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-bl-tab="strategy">02 SWOT &amp; SOEP</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-bl-tab="qa">03 溯源问答与拒答</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-bl-tab="eval">04 抗幻觉 Eval</button>
+        </div>
+      </div>
+
+      <div class="bl-studio-split">
+        <!-- LEFT PANE: SOURCE REPORT READER & UPLOADER -->
+        <section class="bento-card" aria-label="英文研报原文阅读器">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
+            <div>
+              <div class="eyebrow">SOURCE DOCUMENT · ANCHORED READER</div>
+              <h3 style="font-family:var(--font-display); font-size:19px; margin-top:3px;">选择精选英文研报或导入自定义文本</h3>
+            </div>
+            <span id="chunkCountBadge" class="tag-chip blue mono">6 ANCHORS</span>
+          </div>
+
+          <div id="reportSwitcher" class="report-switcher"></div>
+
+          <div id="uploadDropzone" class="upload-dropzone">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div style="font-size:12.5px; color:var(--ink-secondary);">
+                <strong>自定义研报即时切片：</strong>拖拽或选择 <code>.txt</code> / <code>.md</code> 文件，或展开粘贴英文节选
+              </div>
+              <div style="display:flex; gap:8px;">
+                <label class="pill-btn pill-btn-ghost pill-btn-sm" style="cursor:pointer;">
+                  选择文件
+                  <input type="file" id="reportFileInput" accept=".txt,.md,.csv,.json" hidden />
+                </label>
+                <button type="button" id="togglePasteBtn" class="pill-btn pill-btn-primary pill-btn-sm">粘贴英文文本</button>
+              </div>
+            </div>
+            <div id="pasteAreaWrap" hidden style="margin-top:12px;">
+              <textarea id="customReportTextarea" rows="5" style="width:100%; border-radius:12px; border:1px solid var(--hairline-strong); padding:10px 12px; font-size:13px;" placeholder="粘贴任意英文行业研报、WARC/McKinsey 摘要或论文段落（空行分段），系统将自动编号 [P01-§1]... 并生成可溯源 Brief..."></textarea>
+              <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+                <button type="button" id="analyzeCustomReportBtn" class="pill-btn pill-btn-primary pill-btn-sm">▶ 自动切分并提炼 4A Brief</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="sourceReaderTitle" style="font-weight:700; font-size:15px; margin-bottom:4px;"></div>
+          <div id="sourceReaderMeta" class="mono" style="font-size:11px; color:var(--ink-muted); margin-bottom:14px;"></div>
+          <div id="sourceParagraphs" class="source-reader-scroll"></div>
+        </section>
+
+        <!-- RIGHT PANE: 4A STRATEGY BRIEF STUDIO -->
+        <section class="bento-card" aria-label="4A 策略简报输出区">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+            <div>
+              <div class="eyebrow" style="color:var(--apple-blue);">VERIFIED 4A STRATEGY BRIEF</div>
+              <h3 id="rightPaneTitle" style="font-family:var(--font-display); font-size:19px; margin-top:3px;">核心洞察与可点击原句引用</h3>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span id="faithfulnessPill" class="tag-chip positive mono">VERIFIED · 100% GROUNDED</span>
+              <button type="button" id="exportBriefBtn" class="pill-btn pill-btn-ghost pill-btn-sm">导出 MD ↓</button>
+            </div>
+          </div>
+
+          <!-- PANEL 1: BRIEF & CITATIONS -->
+          <div class="bl-panel" data-bl-panel="brief">
+            <div class="insight-card" style="background:linear-gradient(135deg, rgba(0,113,227,0.06) 0%, #FFFFFF 100%); border-color:rgba(0,113,227,0.2);">
+              <div class="eyebrow" style="color:var(--apple-blue); margin-bottom:6px;">EXECUTIVE SUMMARY · 策略总监速览</div>
+              <p id="execSummaryText" style="font-size:14px; line-height:1.7; color:var(--ink);"></p>
+            </div>
+            <div class="eyebrow" style="margin:16px 0 10px;">TOP 3 EVIDENCE-GROUNDED INSIGHTS（点击蓝色锚点高亮左侧原文）</div>
+            <div id="topInsightsRoot"></div>
+          </div>
+
+          <!-- PANEL 2: SWOT & SOEP -->
+          <div class="bl-panel" data-bl-panel="strategy" hidden>
+            <div class="eyebrow" style="margin-bottom:8px;">SWOT TENSION MATRIX</div>
+            <div id="swotGridRoot" class="swot-2x2"></div>
+
+            <div class="insight-card" style="margin-bottom:18px;">
+              <div class="eyebrow" style="color:var(--apple-blue); margin-bottom:6px;">TARGET PERSONA CARD</div>
+              <div id="personaRoot"></div>
+            </div>
+
+            <div class="eyebrow" style="margin-bottom:8px;">SOEP INTEGRATED MEDIA ACTIONS</div>
+            <div id="soepListRoot" class="soep-list"></div>
+          </div>
+
+          <!-- PANEL 3: GROUNDED Q&A & REFUSAL -->
+          <div class="bl-panel" data-bl-panel="qa" hidden>
+            <div class="security-callout" style="margin-bottom:14px;">
+              <strong>抗幻觉拒答机制：</strong>尝试询问原文中<strong>没有出现</strong>的指标（例如“Q4 净利润率是多少？”），系统将强制返回 <code>NOT_SPECIFIED_IN_SOURCE</code> 而绝不编造数字。
+            </div>
+            <div class="form-field">
+              <label for="qaInput">向当前研报提问（支持中英文）</label>
+              <div style="display:flex; gap:8px;">
+                <input type="text" id="qaInput" placeholder="例如：What percentage cite Country of Origin skepticism? 或试探：What was Q4 net profit margin?" />
+                <button type="button" id="askQaBtn" class="pill-btn pill-btn-primary pill-btn-sm">溯源作答</button>
+              </div>
+            </div>
+            <div id="qaQuickPrompts" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;"></div>
+            <div id="qaHistoryRoot"></div>
+          </div>
+
+          <!-- PANEL 4: FAITHFULNESS EVAL LAB -->
+          <div class="bl-panel" data-bl-panel="eval" hidden>
+            <div style="border-radius:18px; overflow:hidden; border:1px solid var(--hairline); margin-bottom:16px;">
+              <img src="../assets/brieflens-prism-card.png" alt="BriefLens 水晶折射溯源视觉" style="width:100%; display:block; aspect-ratio:16/6.8; object-fit:cover;" />
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:14.5px;">15 题忠实度与幻觉拒答评测（含 3 条编造数字陷阱题）</strong>
+              <span id="blEvalBadge" class="tag-chip positive mono">LIVE GEMINI EVAL</span>
+            </div>
+            <div id="blEvalMetricsRoot" class="eval-tri-grid"></div>
+            <div id="blEvalNotesRoot" style="font-size:13px; color:var(--ink-secondary); line-height:1.65; background:var(--porcelain); padding:14px 16px; border-radius:16px; border:1px solid var(--hairline);"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="container studio-footer-inner">
+      <div><strong>BriefLens AI</strong> · Product 02 by 徐闻君 Wenjun Xu</div>
+      <div class="mono">Grounded Document RAG · [Pxx-§x] Citation Anchor · Anti-Hallucination Verifier</div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

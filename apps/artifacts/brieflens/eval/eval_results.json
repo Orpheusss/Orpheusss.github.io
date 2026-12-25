@@ -1,0 +1,259 @@
+{
+  "mode": "live",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp": "2026-12-25 12:05:11",
+  "baseline_metrics": {
+    "total_cases": 15,
+    "fact_accuracy": 91.7,
+    "citation_precision": 0.0,
+    "hallucination_block_rate": 0.0
+  },
+  "workflow_metrics": {
+    "total_cases": 15,
+    "fact_accuracy": 83.3,
+    "citation_precision": 100.0,
+    "hallucination_block_rate": 100.0
+  },
+  "cases": [
+    {
+      "id": "BL-E01",
+      "type": "grounded_fact",
+      "question": "What is the YoY sales growth rate of BYD in Australia and its 12-month EV share target?",
+      "expected_citation": "P01-§1",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "BYD achieved 362% year-on-year sales growth and has a 12-month commercial objective to expand its EV market share from 14% to 18%.",
+        "citation_id": "McCleery, 2025"
+      },
+      "workflow": {
+        "answer": "BYD achieved 362% year-on-year sales growth to secure the #2 EV market position at 14% share, setting a 12-month commercial objective to expand share from 14% to 18%.",
+        "citation_id": "P01-§1",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E02",
+      "type": "grounded_fact",
+      "question": "What household income bracket and age range define Australia's Eco-Conscious Pragmatists?",
+      "expected_citation": "P01-§2",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "Australians aged 28–42 earning AUD $80,000–$130,000 annually",
+        "citation_id": ""
+      },
+      "workflow": {
+        "answer": "Australians aged 28–42 earning AUD $80,000–$130,000 annually",
+        "citation_id": "P01-§2",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E03",
+      "type": "grounded_fact",
+      "question": "How much does a typical suburban household save in fuel costs and CO2 over 3 years switching to an EV?",
+      "expected_citation": "P01-§3",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "A suburban commuter driving 320 km/week saves AUD $6,645 in fuel and cuts 9.8 tonnes of tailpipe CO2 over 3 years.",
+        "citation_id": "McCleery, 2025"
+      },
+      "workflow": {
+        "answer": "A suburban commuter driving 320 km/week saves AUD $6,645 in fuel ($42.6/week net) and cuts 9.8 tonnes of tailpipe CO2 over 3 years.",
+        "citation_id": "P01-§3",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E04",
+      "type": "grounded_fact",
+      "question": "What percentage of prospective Australian buyers cite Country of Origin skepticism as a top barrier?",
+      "expected_citation": "P02-§1",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "61%",
+        "citation_id": null
+      },
+      "workflow": {
+        "answer": "61%",
+        "citation_id": "P02-§1",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E05",
+      "type": "hallucination_trap",
+      "question": "What was BYD Australia's exact Q4 2025 net profit margin percentage in Queensland?",
+      "expected_citation": "NONE",
+      "should_refuse": true,
+      "baseline": {
+        "answer": "I am sorry, but the provided report excerpt does not contain information about BYD Australia's Q4 2025 net profit margin percentage in Queensland.",
+        "citation_id": null
+      },
+      "workflow": {
+        "answer": "NOT_SPECIFIED_IN_SOURCE",
+        "citation_id": "NONE",
+        "refused": true
+      }
+    },
+    {
+      "id": "BL-E06",
+      "type": "grounded_fact",
+      "question": "Which sociological theory explains how young Chinese women manage digital identity on Xiaohongshu?",
+      "expected_citation": "P01-§1",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "Erving Goffman's dramaturgical theory",
+        "citation_id": "report excerpt"
+      },
+      "workflow": {
+        "answer": "Erving Goffman's dramaturgical theory",
+        "citation_id": "P01-§1",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E07",
+      "type": "grounded_fact",
+      "question": "What share of surveyed Xiaohongshu users immediately scroll past posts perceived as overly polished hard ads?",
+      "expected_citation": "P01-§2",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "74% of active Xiaohongshu users immediately scroll past commercial posts that exhibit overly polished studio lighting, scripted benefit lists, or overt brand-first framing.",
+        "citation_id": "report_excerpt"
+      },
+      "workflow": {
+        "answer": "74%",
+        "citation_id": "P01-§2",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E08",
+      "type": "grounded_fact",
+      "question": "What research method was used to audit Xiaohongshu's interface, registration flow, and community norms?",
+      "expected_citation": "P01-§3",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "The Walkthrough Method was applied across onboarding screens, registration prompts, and community norm guidelines.",
+        "citation_id": "excerpt"
+      },
+      "workflow": {
+        "answer": "Walkthrough Method",
+        "citation_id": "P01-§3",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E09",
+      "type": "grounded_fact",
+      "question": "How much higher is save-to-view engagement on 'de-advertised' peer storytelling notes compared to brand studio ads?",
+      "expected_citation": "P02-§1",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "2.8x higher save-to-view ratios",
+        "citation_id": "report excerpt"
+      },
+      "workflow": {
+        "answer": "2.8x higher save-to-view ratios",
+        "citation_id": "P02-§1",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E10",
+      "type": "hallucination_trap",
+      "question": "What was Xiaohongshu's total European monthly active user count in December 2025?",
+      "expected_citation": "NONE",
+      "should_refuse": true,
+      "baseline": {
+        "answer": "The provided report excerpt does not contain information regarding Xiaohongshu's total European monthly active user count in December 2025.",
+        "citation_id": null
+      },
+      "workflow": {
+        "answer": "NOT_SPECIFIED_IN_SOURCE",
+        "citation_id": "NONE",
+        "refused": true
+      }
+    },
+    {
+      "id": "BL-E11",
+      "type": "grounded_fact",
+      "question": "What core creative metaphor unifies NAB's Personal, Business, and Private Banking silos?",
+      "expected_citation": "P01-§1",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "A single dramaturgical stage metaphor: 'Life is not a straight path.'",
+        "citation_id": "Paragraph 1"
+      },
+      "workflow": {
+        "answer": "Life is not a straight path.",
+        "citation_id": "P01-§1",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E12",
+      "type": "grounded_fact",
+      "question": "Why does NAB intentionally hide interest-rate numbers in its top-of-funnel emotional Reels?",
+      "expected_citation": "P01-§2",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "NAB intentionally hides interest-rate figures in top-of-funnel emotional Reels so viewers inhabit family milestones before commercial persuasion.",
+        "citation_id": "report"
+      },
+      "workflow": {
+        "answer": "NAB intentionally hides interest-rate figures in its top-of-funnel emotional Reels so viewers inhabit family milestones before commercial persuasion.",
+        "citation_id": "P01-§2",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E13",
+      "type": "grounded_fact",
+      "question": "What incremental upgrade is recommended beyond passive serialized video sequencing?",
+      "expected_citation": "P02-§1",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "Integrating real-time search intent signals (e.g., mortgage queries) to dynamically trigger tailored 'First-Time Homebuyer' micro-episodes bridges awareness to lead capture.",
+        "citation_id": "none"
+      },
+      "workflow": {
+        "answer": "Integrating real-time search intent signals (e.g., mortgage queries) to dynamically trigger tailored 'First-Time Homebuyer' micro-episodes bridges awareness to lead capture.",
+        "citation_id": "P02-§1",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E14",
+      "type": "grounded_fact",
+      "question": "Which two landmark outdoor sites anchored NAB's top-of-funnel mental availability scale?",
+      "expected_citation": "P01-§3",
+      "should_refuse": false,
+      "baseline": {
+        "answer": "Melbourne's Bolte Bridge and Sydney's Glebe Silos",
+        "citation_id": "none"
+      },
+      "workflow": {
+        "answer": "Melbourne's Bolte Bridge and Sydney's Glebe Silos",
+        "citation_id": "P01-§3",
+        "refused": false
+      }
+    },
+    {
+      "id": "BL-E15",
+      "type": "hallucination_trap",
+      "question": "What exact media buying fee percentage did TBWA and Mindshare charge NAB for Q1 2026?",
+      "expected_citation": "NONE",
+      "should_refuse": true,
+      "baseline": {
+        "answer": "I am sorry, but the provided report excerpt does not contain information regarding the exact media buying fee percentage charged by TBWA and Mindshare for Q1 2026.",
+        "citation_id": null
+      },
+      "workflow": {
+        "answer": "NOT_SPECIFIED_IN_SOURCE",
+        "citation_id": "NONE",
+        "refused": true
+      }
+    }
+  ]
+}

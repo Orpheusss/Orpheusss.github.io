@@ -1,55 +1,55 @@
-/* Shared Design System Tokens & Base Utilities (100% Offline-Ready)
-   Editorial × Cinema Multi-Font Couture System (loaded via styles/fonts.css) */
+/* Shared Design System Tokens & Base Utilities
+   Apple Keynote Dual-Polarity Studio × Online Artistic Typography System (styles/fonts.css) */
 
 :root {
-  /* 1. Crisp Swiss Body Sans (Geist Variable EN + Variable Noto Sans SC CN) */
-  --font-sans: 'Geist Variable', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', sans-serif;
-  /* 2. High-Contrast Editorial Display Serif (Cormorant Garamond EN + Noto Serif SC CN) */
-  --font-serif: 'Cormorant Garamond', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
-  /* 3. Sculptural Magazine Masthead & Titles (Cormorant Garamond EN + Zhuque Fangsong CN, native weight 400) */
-  --font-editorial-display: 'Cormorant Garamond', 'Zhuque Fangsong', 'Noto Serif SC', Georgia, serif;
-  /* 4. Literary Pull Quotes & Slogans (Instrument Serif EN + LXGW WenKai CN, native weight 400) */
-  --font-quote: 'Instrument Serif', 'LXGW WenKai', 'Zhuque Fangsong', Georgia, serif;
-  /* 5. Impact Condensed KPI & Cinema Poster Voice (Barlow Condensed EN + Smiley Sans CN) */
-  --font-kpi: 'Barlow Condensed', 'Smiley Sans', 'Noto Sans SC', sans-serif;
-  --font-cinema-display: 'Barlow Condensed', 'Smiley Sans', 'Noto Sans SC', sans-serif;
-  /* 6. Architectural Technical Monospace (IBM Plex Mono EN + Noto Sans SC CN) */
-  --font-mono: 'IBM Plex Mono', 'Noto Sans SC', 'Cascadia Mono', ui-monospace, monospace;
+  /* 1. Crisp Body Sans (Plus Jakarta Sans EN + Noto Sans SC CN) */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  /* 2. High-Contrast Editorial Display Serif (Instrument Serif EN + ZCOOL XiaoWei / Noto Serif SC CN) */
+  --font-serif: 'Instrument Serif', 'ZCOOL XiaoWei', 'Noto Serif SC', Georgia, serif;
+  /* 3. Sculptural Artistic Masthead & Titles (Syne EN + ZCOOL XiaoWei / Noto Serif SC CN) */
+  --font-editorial-display: 'Syne', 'ZCOOL XiaoWei', 'Noto Serif SC', sans-serif;
+  /* 4. Literary Pull Quotes & Slogans (Instrument Serif EN + ZCOOL XiaoWei CN) */
+  --font-quote: 'Instrument Serif', 'ZCOOL XiaoWei', 'Noto Serif SC', Georgia, serif;
+  /* 5. Impact KPI & Obsidian Keynote Display Voice (Syne EN + Plus Jakarta Sans + Noto Sans SC CN) */
+  --font-kpi: 'Syne', 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --font-cinema-display: 'Syne', 'ZCOOL XiaoWei', 'Noto Serif SC', sans-serif;
+  /* 6. Architectural Technical Monospace (JetBrains Mono EN + Noto Sans SC CN) */
+  --font-mono: 'JetBrains Mono', 'Noto Sans SC', ui-monospace, monospace;
 
-  /* Warm Editorial Magazine Paper Palette (WCAG >= 4.5:1 text contrast on --bg) */
-  --bg: #F6F4EF;
-  --bg-subtle: #ECE7DC;
-  --surface: #FCFBF8;
-  --surface-alt: #EFEBE1;
-  --ink: #151513;
-  --ink-secondary: #3F3D38;
-  --ink-muted: #656159;
-  --border: #D5CFC2;
-  --border-subtle: rgba(21, 21, 19, 0.12);
-  --border-strong: #151513;
-  --accent: #BF4223;
-  --accent-soft: rgba(191, 66, 35, 0.09);
-  --accent-2: #1E3A5F;
-  --accent-2-soft: rgba(30, 58, 95, 0.08);
-  --heading-font: var(--font-serif);
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --shadow-card: none;
+  /* Apple Light Porcelain Studio Palette (WCAG >= 4.5:1 contrast) */
+  --bg: #F5F5F7;
+  --bg-subtle: #EBEBF0;
+  --surface: #FFFFFF;
+  --surface-alt: #EFEFF4;
+  --ink: #1D1D1F;
+  --ink-secondary: #424245;
+  --ink-muted: #6E6E73;
+  --border: rgba(29, 29, 31, 0.11);
+  --border-subtle: rgba(29, 29, 31, 0.08);
+  --border-strong: #1D1D1F;
+  --accent: #E5482E;
+  --accent-soft: rgba(229, 72, 46, 0.10);
+  --accent-2: #0071E3;
+  --accent-2-soft: rgba(0, 113, 227, 0.10);
+  --heading-font: var(--font-editorial-display);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.03);
 
-  /* Cinema Obsidian Chapter Palette (Case 02: P06–P08) */
-  --cinema-bg: #0C0F14;
-  --cinema-surface: #131822;
-  --cinema-surface-2: #1B2230;
-  --cinema-ink: #F5F2EB;
-  --cinema-ink-sec: #D0D7E3;
-  --cinema-ink-muted: #ABB5C5;
-  --cinema-border: rgba(245, 242, 235, 0.15);
-  --cinema-border-strong: rgba(245, 242, 235, 0.30);
-  --cinema-accent: #EAB364;
-  --cinema-gold-muted: #DFB26A;
-  --cinema-accent-soft: rgba(234, 179, 100, 0.15);
-  --cinema-link: #7AB3F0;
+  /* Apple Obsidian Pro Studio Dark Palette (Case 02 Scoring P06–P08 & Case 05 BrandPulse P12–P13) */
+  --cinema-bg: #050507;
+  --cinema-surface: #0E1015;
+  --cinema-surface-2: #161820;
+  --cinema-ink: #F5F5F7;
+  --cinema-ink-sec: #D2D2D7;
+  --cinema-ink-muted: #A1A1A6;
+  --cinema-border: rgba(255, 255, 255, 0.12);
+  --cinema-border-strong: rgba(255, 255, 255, 0.24);
+  --cinema-accent: #FF6B52;
+  --cinema-gold-muted: #60A5FA;
+  --cinema-accent-soft: rgba(229, 72, 46, 0.15);
+  --cinema-link: #60A5FA;
   --cinema-danger: #F87171;
 }
 

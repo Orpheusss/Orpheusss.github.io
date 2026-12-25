@@ -622,6 +622,25 @@ function renderDeepContent(item) {
     `;
   }
 
+  if (item.detailType === 'agent') {
+    return `
+      <div class="d-card" data-detail-reveal>
+        <div class="d-card-kicker">LIVE AGENT WORKSPACE &amp; MEASURED ARCHITECTURE</div>
+        <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:12.8px;color:#3E3C37;line-height:1.6;margin-bottom:14px;">
+          ${item.bullets.map((b) => `<li>${b}</li>`).join('')}
+        </ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="${item.launchUrl}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:#0071E3;color:#FFFFFF;font-size:12.5px;font-weight:600;text-decoration:none;">
+            ${item.launchLabel}
+          </a>
+          <a href="${item.dslUrl}" download style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#F5F5F7;color:#1D1D1F;border:1px solid rgba(29,29,31,0.16);font-size:12px;font-weight:600;text-decoration:none;">
+            下载 Dify DSL (.yml) ↓
+          </a>
+        </div>
+      </div>
+    `;
+  }
+
   return `
     <div class="d-card" data-detail-reveal>
       <div class="d-card-kicker">CORE DELIVERABLES &amp; METHODOLOGY</div>

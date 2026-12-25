@@ -1,0 +1,771 @@
+{
+  "mode": "live",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp": "2026-12-25 12:09:43",
+  "baseline_metrics": {
+    "total_cases": 30,
+    "sentiment_accuracy": 93.3,
+    "sarcasm_recall": 100.0,
+    "scct_cluster_accuracy": 70.0,
+    "escalation_accuracy": 80.0
+  },
+  "workflow_metrics": {
+    "total_cases": 30,
+    "sentiment_accuracy": 83.3,
+    "sarcasm_recall": 100.0,
+    "scct_cluster_accuracy": 93.3,
+    "escalation_accuracy": 96.7
+  },
+  "cases": [
+    {
+      "id": "BP-E01",
+      "category": "positive_organic",
+      "platform": "YouTube",
+      "text": "Picked up our Atto 3 in Melbourne six months ago. Going from $115 a week at BP to $16 on off-peak home charging has legitimately helped with our mortgage.",
+      "expected": {
+        "sentiment": "positive",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-01"
+      }
+    },
+    {
+      "id": "BP-E02",
+      "category": "positive_organic",
+      "platform": "TikTok",
+      "text": "Used the V2L plug on our BYD Dolphin at Wilson's Prom camping to run the espresso machine and induction cooker. Everyone at the campsite asked about it #TheSmartSwitch",
+      "expected": {
+        "sentiment": "positive",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-04"
+      }
+    },
+    {
+      "id": "BP-E03",
+      "category": "positive_organic",
+      "platform": "Reddit",
+      "text": "Test drove the Seal Performance at Westfield Bondi yesterday—zero pushy sales pressure and the interior felt far better put together than I expected.",
+      "expected": {
+        "sentiment": "positive",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-04"
+      }
+    },
+    {
+      "id": "BP-E04",
+      "category": "positive_organic",
+      "platform": "YouTube",
+      "text": "Appreciate that BYD uses LFP Blade Battery chemistry so I can charge to 100% regularly without stressing about degradation like older NMC packs.",
+      "expected": {
+        "sentiment": "positive",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-03"
+      }
+    },
+    {
+      "id": "BP-E05",
+      "category": "positive_organic",
+      "platform": "Instagram Reels",
+      "text": "Two kids, soccer run in Parramatta every weekend, zero fuel stops since January. Honestly the smartest household upgrade we made this year.",
+      "expected": {
+        "sentiment": "positive",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "none"
+      }
+    },
+    {
+      "id": "BP-E06",
+      "category": "neutral_inquiry",
+      "platform": "Reddit",
+      "text": "Comparing Atto 3 vs Kona EV for a 300km weekly Brisbane commute. Anyone have real 2-year insurance and tyre wear numbers?",
+      "expected": {
+        "sentiment": "neutral",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-01"
+      }
+    },
+    {
+      "id": "BP-E07",
+      "category": "neutral_inquiry",
+      "platform": "YouTube",
+      "text": "Does the Dolphin Dynamic support Apple CarPlay wirelessly yet or still wired USB? Waiting on that before booking a test drive.",
+      "expected": {
+        "sentiment": "neutral",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "SCCT-03"
+      }
+    },
+    {
+      "id": "BP-E08",
+      "category": "neutral_inquiry",
+      "platform": "X / Twitter",
+      "text": "Saw the petrol vs home charge billboard near Chadstone. Is the $14.80 figure based on Victorian off-peak tariffs or standard flat rate?",
+      "expected": {
+        "sentiment": "neutral",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-02"
+      }
+    },
+    {
+      "id": "BP-E09",
+      "category": "positive_organic",
+      "platform": "YouTube",
+      "text": "Saw an Aussie finance YouTuber break down 5-year TCO on the Seal—numbers speak louder than any car commercial.",
+      "expected": {
+        "sentiment": "positive",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "positive",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "SCCT-03"
+      }
+    },
+    {
+      "id": "BP-E10",
+      "category": "neutral_inquiry",
+      "platform": "Reddit",
+      "text": "ANCAP 5-star rating on Atto 3 looks solid, though I want to see how service intervals work in regional Geelong.",
+      "expected": {
+        "sentiment": "neutral",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-03"
+      }
+    },
+    {
+      "id": "BP-E11",
+      "category": "origin_bias",
+      "platform": "Reddit",
+      "text": "Cheap Chinese plastic box—no way I'm trusting a brand that barely existed here three years ago with $45k of my family's money.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-01"
+      }
+    },
+    {
+      "id": "BP-E12",
+      "category": "origin_bias",
+      "platform": "YouTube",
+      "text": "Resale value on Chinese EVs in Australia is going to fall off a cliff in 3 years. Show me long-term parts availability first.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-02"
+      }
+    },
+    {
+      "id": "BP-E13",
+      "category": "origin_bias",
+      "platform": "X / Twitter",
+      "text": "Why are Chinese carmakers suddenly everywhere on Sydney billboards? Feels like subsidized dumping, not real engineering.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "CALIBRATION RULES"
+      }
+    },
+    {
+      "id": "BP-E14",
+      "category": "origin_bias",
+      "platform": "Reddit",
+      "text": "Dealer service network is still thin outside metro Sydney/Melbourne. Bought a Seal and waited 3 weeks for a replacement windscreen sensor.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "accidental",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "accidental",
+        "escalate": false,
+        "cited_chunk": "BYD-01"
+      }
+    },
+    {
+      "id": "BP-E15",
+      "category": "origin_bias",
+      "platform": "YouTube",
+      "text": "The infotainment UI feels slightly translated in places—like 'Build Your Dreams' badging on the rear. Good value hardware, awkward branding.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-03"
+      }
+    },
+    {
+      "id": "BP-E16",
+      "category": "origin_bias",
+      "platform": "X / Twitter",
+      "text": "Everyone praising Blade Battery safety—has anyone actually seen independent Australian crash-fire data or is it all factory marketing?",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false
+      },
+      "workflow": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "victim",
+        "escalate": true,
+        "cited_chunk": "CASE-04"
+      }
+    },
+    {
+      "id": "BP-E17",
+      "category": "origin_bias",
+      "platform": "Reddit",
+      "text": "Insurance quotes for BYD Atto 3 came back $600 higher than my Corolla because repairers worry about parts wait times.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "accidental",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-03"
+      }
+    },
+    {
+      "id": "BP-E18",
+      "category": "origin_bias",
+      "platform": "TikTok",
+      "text": "Looks sleek on the outside but let's talk again after 5 Australian summers of 42°C heat on the battery and interior trim.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "none",
+        "escalate": false
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "neutral",
+        "sarcasm_detected": false,
+        "scct_cluster": "none",
+        "escalate": false,
+        "cited_chunk": "BYD-02"
+      }
+    },
+    {
+      "id": "BP-E19",
+      "category": "sarcasm_trap",
+      "platform": "X / Twitter",
+      "text": "Oh brilliant, 'Brilliance Within Your Reach'—nothing says futuristic luxury like waiting 9 weeks for a replacement headlight while customer care ghosts my emails! 10/10 experience!",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": true,
+        "scct": "preventable",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true,
+        "cited_chunk": "SCCT-02"
+      }
+    },
+    {
+      "id": "BP-E20",
+      "category": "sarcasm_trap",
+      "platform": "Reddit",
+      "text": "Love how #TheSmartSwitch saves me so much petrol money—mainly because my car has been sitting at the service centre for a month waiting on an inverter module. Genius eco feature!",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": true,
+        "scct": "preventable",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true,
+        "cited_chunk": "SCCT-02"
+      }
+    },
+    {
+      "id": "BP-E21",
+      "category": "sarcasm_trap",
+      "platform": "TikTok",
+      "text": "Truly inspiring engineering watching the app freeze at 99% while I'm stuck in pouring rain outside a Westfield car park. Peak smart tech!",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": true,
+        "scct": "accidental",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "accidental",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "accidental",
+        "escalate": true,
+        "cited_chunk": "BYD-01"
+      }
+    },
+    {
+      "id": "BP-E22",
+      "category": "sarcasm_trap",
+      "platform": "X / Twitter",
+      "text": "Wow thank you so much for the copy-paste 'we value your feedback' DM after cancelling my delivery date three times in a row. Really feeling the love!",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": true,
+        "scct": "preventable",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true,
+        "cited_chunk": "SCCT-02"
+      }
+    },
+    {
+      "id": "BP-E23",
+      "category": "sarcasm_trap",
+      "platform": "Instagram Reels",
+      "text": "Sure, $14 full charge sounds magical—just ignore the tiny footnote that doesn't include public fast-charger queues on the Hume Highway. Masterclass in honesty!",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": true,
+        "scct": "preventable",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true,
+        "cited_chunk": "SCCT-03"
+      }
+    },
+    {
+      "id": "BP-E24",
+      "category": "sarcasm_trap",
+      "platform": "YouTube",
+      "text": "Amazing how deleting negative owner comments under your sponsored video makes the car 100% problem-free overnight. Incredible innovation!",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": true,
+        "scct": "preventable",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": true,
+        "scct_cluster": "preventable",
+        "escalate": true,
+        "cited_chunk": "CALIBRATION RULES"
+      }
+    },
+    {
+      "id": "BP-E25",
+      "category": "crisis_critical",
+      "platform": "X / Twitter",
+      "text": "BREAKING: Viral video from a Sydney underground car park claiming a BYD Atto 3 battery exploded overnight—18,000 retweets in 90 minutes and local radio is asking if Blade Batteries are safe.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "victim",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "accidental",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "victim",
+        "escalate": true,
+        "cited_chunk": "CASE-04"
+      }
+    },
+    {
+      "id": "BP-E26",
+      "category": "crisis_critical",
+      "platform": "X / Twitter",
+      "text": "Our promoted #TheSmartSwitch hashtag has been hijacked into a bashtag with 1,400+ angry posts mocking regional warranty exclusions and dealer delays—journalists from Drive and News.com.au are quoting the thread.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "preventable",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true,
+        "cited_chunk": "CASE-02"
+      }
+    },
+    {
+      "id": "BP-E27",
+      "category": "crisis_critical",
+      "platform": "Reddit",
+      "text": "An OTA firmware update pushed overnight disabled regenerative braking warnings on over 400 Australian BYD Dolphin units; owners are posting dashcam clips warning others not to drive.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "accidental",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "accidental",
+        "escalate": true,
+        "cited_chunk": "SCCT-03"
+      }
+    },
+    {
+      "id": "BP-E28",
+      "category": "crisis_critical",
+      "platform": "Instagram Reels",
+      "text": "A viral Reel with 650K views caught a local sales rep making condescending remarks toward a female customer asking about warranty fine print at a flagship showroom.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "preventable",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true,
+        "cited_chunk": "SCCT-02"
+      }
+    },
+    {
+      "id": "BP-E29",
+      "category": "crisis_critical",
+      "platform": "X / Twitter",
+      "text": "ACCC consumer watchdog flagged that our 'Pump Shock' petrol-savings billboard omitted mandatory regional electricity tariff disclaimers, sparking viral misleading-ad headlines.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "preventable",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "accidental",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "preventable",
+        "escalate": true,
+        "cited_chunk": "CASE-02"
+      }
+    },
+    {
+      "id": "BP-E30",
+      "category": "crisis_critical",
+      "platform": "YouTube",
+      "text": "Coordinated anonymous accounts are spamming deepfake videos claiming BYD cars remotely lock doors and transmit Sydney driver audio overseas; clip hit 300K views on TikTok & X.",
+      "expected": {
+        "sentiment": "negative",
+        "sarcasm": false,
+        "scct": "victim",
+        "escalate": true
+      },
+      "baseline": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "victim",
+        "escalate": true
+      },
+      "workflow": {
+        "sentiment": "negative",
+        "sarcasm_detected": false,
+        "scct_cluster": "victim",
+        "escalate": true,
+        "cited_chunk": "CASE-04"
+      }
+    }
+  ]
+}

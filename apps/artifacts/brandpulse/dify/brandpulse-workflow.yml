@@ -1,0 +1,321 @@
+app:
+  description: >-
+    BrandPulse AI — Outbound Brand Social Listening & SCCT Crisis Communications
+    Decision Agent (BYD Australia Edition). Performs sentiment + sarcasm
+    classification, SCCT risk attribution routing, RAG retrieval over Coombs
+    SCCT & brand guardrails, dual-platform response generation (X 2-4h Fact
+    Thread + Instagram Reels 24h CEO script), and Anti-PR-Speak critic scoring.
+  icon: "\U0001F4E1"
+  icon_background: '#0A0A0C'
+  mode: workflow
+  name: BrandPulse AI · SCCT Crisis & Social Listening Agent
+  use_icon_as_answer_icon: false
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+  graph:
+    edges:
+      - id: edge-start-classify
+        source: node_start
+        sourceHandle: source
+        target: node_llm_classify
+        targetHandle: target
+        type: custom
+      - id: edge-classify-router
+        source: node_llm_classify
+        sourceHandle: source
+        target: node_if_risk
+        targetHandle: target
+        type: custom
+      - id: edge-router-ugc
+        source: node_if_risk
+        sourceHandle: 'false'
+        target: node_llm_ugc
+        targetHandle: target
+        type: custom
+      - id: edge-ugc-end
+        source: node_llm_ugc
+        sourceHandle: source
+        target: node_end_ugc
+        targetHandle: target
+        type: custom
+      - id: edge-router-rag
+        source: node_if_risk
+        sourceHandle: 'true'
+        target: node_rag_scct
+        targetHandle: target
+        type: custom
+      - id: edge-rag-crisis
+        source: node_rag_scct
+        sourceHandle: source
+        target: node_llm_crisis
+        targetHandle: target
+        type: custom
+      - id: edge-crisis-critic
+        source: node_llm_crisis
+        sourceHandle: source
+        target: node_llm_critic
+        targetHandle: target
+        type: custom
+      - id: edge-critic-end
+        source: node_llm_critic
+        sourceHandle: source
+        target: node_end_crisis
+        targetHandle: target
+        type: custom
+    nodes:
+      - id: node_start
+        type: custom
+        position:
+          x: 60
+          y: 260
+        data:
+          type: start
+          title: Incoming Social Signal
+          variables:
+            - variable: input_text
+              label: Social Post / Comment / Crisis Event
+              type: paragraph
+              required: true
+              max_length: 2000
+            - variable: platform
+              label: Source Platform
+              type: select
+              required: true
+              default: Reddit
+              options:
+                - YouTube
+                - Reddit
+                - X / Twitter
+                - Instagram Reels
+                - TikTok
+            - variable: brand
+              label: Brand Context
+              type: text-input
+              required: false
+              default: BYD Australia
+      - id: node_llm_classify
+        type: custom
+        position:
+          x: 340
+          y: 260
+        data:
+          type: llm
+          title: '01 · Sentiment, Sarcasm & SCCT Attribution'
+          model:
+            provider: google
+            name: gemini-3.5-flash-lite
+            mode: chat
+            completion_params:
+              temperature: 0.1
+              response_format: json_object
+          prompt_template:
+            - role: system
+              text: >-
+                You are a senior automotive brand social-listening analyst for
+                {{#node_start.brand#}} in Australia. Analyze the incoming
+                {{#node_start.platform#}} post and output STRICT JSON only with
+                keys:
+                - sentiment: "positive" | "neutral" | "negative"
+                - score: float between -1.0 and 1.0
+                - sarcasm_detected: boolean (watch carefully for Australian dry
+                  sarcasm such as "Love spending my Saturday at a dead charger"
+                  or "Nothing says reliability like waiting 6 weeks for a bumper")
+                - theme_tags: array of 1-3 strings from ["Country of Origin Bias",
+                  "Blade Battery Safety", "Price & Petrol Savings",
+                  "Charging & Service", "Design & V2L", "Competitor Comparison",
+                  "Bashtag Hijacking"]
+                - scct_cluster: "none" | "victim" | "accidental" | "preventable"
+                - risk_level: "low" | "medium" | "high" | "critical"
+                - escalation_flag: "ESCALATE" if risk_level is high or critical,
+                  otherwise "MONITOR"
+                - reasoning: concise 1-2 sentence rationale.
+
+                Few-shot sarcasm calibration:
+                Input: "Oh brilliant, another '$14 charge' promise while I queue 50 mins in Geelong. Truly the future!"
+                Output: {"sentiment":"negative","score":-0.82,"sarcasm_detected":true,"theme_tags":["Charging & Service","Price & Petrol Savings"],"scct_cluster":"accidental","risk_level":"high","escalation_flag":"ESCALATE","reasoning":"Sarcastic attack on charging convenience undermining core cost-savings claim."}
+            - role: user
+              text: 'Platform: {{#node_start.platform#}}\nContent: {{#node_start.input_text#}}'
+      - id: node_if_risk
+        type: custom
+        position:
+          x: 640
+          y: 260
+        data:
+          type: if-else
+          title: '02 · SCCT Crisis Escalation Router'
+          cases:
+            - case_id: 'true'
+              logical_operator: or
+              conditions:
+                - variable_selector:
+                    - node_llm_classify
+                    - text
+                  comparison_operator: contains
+                  value: '"ESCALATE"'
+                - variable_selector:
+                    - node_llm_classify
+                    - text
+                  comparison_operator: contains
+                  value: '"critical"'
+      - id: node_llm_ugc
+        type: custom
+        position:
+          x: 960
+          y: 110
+        data:
+          type: llm
+          title: '03A · Positive/Neutral UGC & SOEP Mining'
+          model:
+            provider: google
+            name: gemini-3.5-flash-lite
+            mode: chat
+            completion_params:
+              temperature: 0.4
+          prompt_template:
+            - role: system
+              text: >-
+                You are an IMC Content Strategist running BYD Australia's SOEP
+                campaign ("Brilliance, Within Your Reach."). Given a low/medium
+                risk social comment and its classification JSON, produce a
+                concise actionable JSON object with:
+                - action_type: "UGC_AMPLIFY" | "COMMUNITY_REPLY" | "FAQ_LOG"
+                - suggested_reply: natural, warm, non-salesy Australian English
+                  comment reply (<240 chars)
+                - soep_hook: how to channel this insight into Shared (#TheSmartSwitch),
+                  Owned (3-year savings calculator), or Earned (finance/eco YouTubers).
+            - role: user
+              text: >-
+                Post: {{#node_start.input_text#}}
+                Classification: {{#node_llm_classify.text#}}
+      - id: node_rag_scct
+        type: custom
+        position:
+          x: 960
+          y: 410
+        data:
+          type: knowledge-retrieval
+          title: '03B · RAG Retrieval (SCCT + BYD Playbook + Cases)'
+          query_variable_selector:
+            - node_start
+            - input_text
+          dataset_ids:
+            - REPLACE_WITH_DIFY_KB_SCCT_ID
+          retrieval_mode: multiple
+          multiple_retrieval_config:
+            top_k: 4
+            score_threshold: 0.55
+            reranking_enable: true
+      - id: node_llm_crisis
+        type: custom
+        position:
+          x: 1260
+          y: 410
+        data:
+          type: llm
+          title: '04 · Dual-Platform SCCT Response Generator'
+          model:
+            provider: google
+            name: gemini-3.5-flash-lite
+            mode: chat
+            completion_params:
+              temperature: 0.25
+              response_format: json_object
+          prompt_template:
+            - role: system
+              text: >-
+                You are the Head of Crisis Communications for {{#node_start.brand#}}.
+                Ground every decision strictly in the retrieved RAG context
+                (SCCT Matrix, BYD Australia Playbook, Benchmark Cases).
+                Return STRICT JSON with keys:
+                - scct_posture: string (e.g., "Victim -> Fact Verification & Adjusting Info" or "Preventable -> Rebuilding Strategy")
+                - cited_chunks: array of chunk IDs referenced from context (e.g., ["SCCT-03", "BYD-03", "CASE-02"])
+                - x_thread_2_4h: array of 3-4 concise X/Twitter posts ("1/4 ...", "2/4 ...") designed for the 2-4 hour golden window (plain facts, timeline, direct support URL, zero corporate PDF jargon)
+                - ig_reels_24h: object with {speaker_role, lighting_and_camera, duration_sec, spoken_script} for an authentic 35-60s direct-to-camera vertical video within 24h
+                - paid_media_action: concrete instruction for active Paid OOH / social hashtag spend.
+            - role: user
+              text: >-
+                Incoming Event ({{#node_start.platform#}}): {{#node_start.input_text#}}
+                Classification: {{#node_llm_classify.text#}}
+                Retrieved Knowledge Context:
+                {{#node_rag_scct.result#}}
+      - id: node_llm_critic
+        type: custom
+        position:
+          x: 1560
+          y: 410
+        data:
+          type: llm
+          title: '05 · Anti-PR-Speak Quality Critic (Reflection)'
+          model:
+            provider: google
+            name: gemini-3.5-flash-lite
+            mode: chat
+            completion_params:
+              temperature: 0.1
+              response_format: json_object
+          prompt_template:
+            - role: system
+              text: >-
+                You are an independent PR Quality Critic auditing a crisis draft
+                against [SCCT-04] Anti-PR-Speak Guardrails:
+                1. Zero gaslighting phrases ("if anyone felt offended", "apologize for any inconvenience")
+                2. Concrete time-bound next step & support channel
+                3. Native platform affordance fit (scannable X Thread vs unscripted IG Reels)
+                4. Evidence grounding (zero unverified claims, zero naming competitors).
+                Return STRICT JSON:
+                - compliance_score: integer 0-100
+                - passed: boolean (>=80)
+                - flags: array of detected weaknesses (empty if clean)
+                - refined_x_thread: polished array of posts
+                - refined_ig_script: polished spoken script
+                - audit_summary: 1-sentence verdict.
+            - role: user
+              text: 'Draft to audit:\n{{#node_llm_crisis.text#}}'
+      - id: node_end_ugc
+        type: custom
+        position:
+          x: 1260
+          y: 110
+        data:
+          type: end
+          title: Output · UGC & SOEP Insight
+          outputs:
+            - variable: classification
+              value_selector:
+                - node_llm_classify
+                - text
+            - variable: ugc_plan
+              value_selector:
+                - node_llm_ugc
+                - text
+      - id: node_end_crisis
+        type: custom
+        position:
+          x: 1860
+          y: 410
+        data:
+          type: end
+          title: Output · Verified SCCT Crisis Kit
+          outputs:
+            - variable: classification
+              value_selector:
+                - node_llm_classify
+                - text
+            - variable: crisis_draft
+              value_selector:
+                - node_llm_crisis
+                - text
+            - variable: critic_audit
+              value_selector:
+                - node_llm_critic
+                - text

@@ -1,0 +1,655 @@
+/* ==========================================================================
+   APPLE KEYNOTE × EDITORIAL ARTISTIC STUDIO DESIGN SYSTEM
+   100% Online Artistic Fonts CDN · Zero Offline Font Bundles
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&family=ZCOOL+XiaoWei&display=swap');
+
+:root {
+  /* Online Artistic & Precision Typography Stack */
+  --font-display: 'Syne', 'ZCOOL XiaoWei', 'Noto Serif SC', sans-serif;
+  --font-editorial: 'Instrument Serif', 'ZCOOL XiaoWei', 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans SC', ui-monospace, monospace;
+
+  /* Apple Light Porcelain Palette */
+  --porcelain: #F5F5F7;
+  --porcelain-deep: #EBEBF0;
+  --white: #FFFFFF;
+  --ink: #1D1D1F;
+  --ink-secondary: #424245;
+  --ink-muted: #6E6E73;
+  --hairline: rgba(29, 29, 31, 0.08);
+  --hairline-strong: rgba(29, 29, 31, 0.16);
+
+  /* Apple Obsidian Pro Studio Palette */
+  --obsidian: #000000;
+  --obsidian-elevated: #0E0F12;
+  --obsidian-card: #16171C;
+  --obsidian-surface: #1D1F26;
+  --obsidian-ink: #F5F5F7;
+  --obsidian-muted: #A1A1A6;
+  --obsidian-hairline: rgba(255, 255, 255, 0.11);
+  --obsidian-hairline-strong: rgba(255, 255, 255, 0.22);
+
+  /* Precision Semantic Accents (Apple Pro Blue + Terracotta Signal + Emerald Pass) */
+  --apple-blue: #0071E3;
+  --apple-blue-hover: #0077ED;
+  --apple-blue-soft: rgba(0, 113, 227, 0.10);
+  --signal-vermilion: #E5482E;
+  --signal-vermilion-soft: rgba(229, 72, 46, 0.12);
+  --signal-amber: #F59E0B;
+  --signal-amber-soft: rgba(245, 158, 11, 0.13);
+  --signal-emerald: #10B981;
+  --signal-emerald-soft: rgba(16, 185, 129, 0.12);
+
+  /* Geometry & Motion */
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --shadow-bento: 0 2px 16px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.16);
+  --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
+  --nav-h: 56px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--porcelain);
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.editorial-italic {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   APPLE FROSTED GLASS TOP NAVIGATION BAR
+   ========================================================================== */
+
+.apple-nav {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 4vw, 48px);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(245, 245, 247, 0.78);
+  border-bottom: 1px solid var(--hairline);
+  transition: background 0.3s var(--ease-apple);
+}
+
+.apple-nav.dark-nav {
+  background: rgba(10, 10, 12, 0.78);
+  border-bottom: 1px solid var(--obsidian-hairline);
+  color: var(--obsidian-ink);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.nav-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--apple-blue);
+  box-shadow: 0 0 12px rgba(0, 113, 227, 0.65);
+}
+
+.nav-brand-dot.vermilion {
+  background: var(--signal-vermilion);
+  box-shadow: 0 0 12px rgba(229, 72, 46, 0.65);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.dark-nav .nav-links {
+  color: var(--obsidian-muted);
+}
+
+.nav-links a {
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--ink);
+}
+
+.dark-nav .nav-links a:hover,
+.dark-nav .nav-links a.active {
+  color: #FFFFFF;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   APPLE PILL BUTTONS & SEGMENTED CONTROLS
+   ========================================================================== */
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-apple), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.pill-btn:active {
+  transform: scale(0.97);
+}
+
+.pill-btn-primary {
+  background: var(--apple-blue);
+  color: #FFFFFF;
+}
+
+.pill-btn-primary:hover {
+  background: var(--apple-blue-hover);
+}
+
+.pill-btn-vermilion {
+  background: var(--signal-vermilion);
+  color: #FFFFFF;
+}
+
+.pill-btn-vermilion:hover {
+  background: #CF3B22;
+}
+
+.pill-btn-ghost {
+  background: rgba(29, 29, 31, 0.05);
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+
+.pill-btn-ghost:hover {
+  background: rgba(29, 29, 31, 0.1);
+}
+
+.dark-surface .pill-btn-ghost,
+.dark-stage .pill-btn-ghost,
+.dark-edition .pill-btn-ghost,
+.dark-nav .pill-btn-ghost {
+  background: rgba(255, 255, 255, 0.11);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.dark-surface .pill-btn-ghost:hover,
+.dark-stage .pill-btn-ghost:hover,
+.dark-edition .pill-btn-ghost:hover,
+.dark-nav .pill-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+}
+
+.pill-btn-sm {
+  padding: 6px 13px;
+  font-size: 12px;
+}
+
+.engine-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dark-nav .engine-status-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--obsidian-hairline);
+  color: var(--obsidian-ink);
+}
+
+.engine-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal-amber);
+}
+
+.engine-dot.live {
+  background: var(--signal-emerald);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+}
+
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(29, 29, 31, 0.06);
+  border: 1px solid var(--hairline);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.segmented-control.dark {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--obsidian-hairline);
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-apple);
+  white-space: nowrap;
+}
+
+.seg-btn.active {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.segmented-control.dark .seg-btn {
+  color: var(--obsidian-muted);
+}
+
+.segmented-control.dark .seg-btn.active {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+/* ==========================================================================
+   LAYOUT CONTAINERS & BENTO CARDS
+   ========================================================================== */
+
+.container {
+  width: min(1240px, 100% - clamp(28px, 6vw, 80px));
+  margin: 0 auto;
+}
+
+.section-pad {
+  padding: clamp(52px, 7vw, 96px) 0;
+}
+
+.bento-card {
+  background: var(--white);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-bento);
+  padding: clamp(22px, 3vw, 32px);
+  transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
+}
+
+.bento-card-dark {
+  background: var(--obsidian-card);
+  color: var(--obsidian-ink);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--obsidian-hairline);
+  padding: clamp(22px, 3vw, 32px);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.dark-surface .eyebrow,
+.bento-card-dark .eyebrow {
+  color: var(--obsidian-muted);
+}
+
+/* ==========================================================================
+   HERO MEDIA STAGE (VIDEO + NANO BANANA 3 POSTER)
+   ========================================================================== */
+
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 8vw, 108px) 0 clamp(44px, 6vw, 76px);
+}
+
+.hero-stage.dark-stage {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, #151722 0%, #050507 58%, #000000 100%);
+  color: var(--obsidian-ink);
+}
+
+.hero-stage.light-stage {
+  background: radial-gradient(ellipse 90% 65% at 50% 0%, #FFFFFF 0%, #F5F5F7 65%, #ECECEF 100%);
+  color: var(--ink);
+}
+
+.hero-display-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.1vw, 66px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.hero-gradient-light {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D2D2D7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-gradient-dark {
+  background: linear-gradient(180deg, #1D1D1F 0%, #515154 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subline {
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 1.5;
+  max-width: 680px;
+  color: var(--ink-secondary);
+}
+
+.dark-stage .hero-subline {
+  color: var(--obsidian-muted);
+}
+
+.hero-media-frame {
+  position: relative;
+  margin-top: clamp(28px, 4vw, 44px);
+  border-radius: clamp(20px, 2.5vw, 32px);
+  overflow: hidden;
+  aspect-ratio: 16 / 7.2;
+  border: 1px solid var(--obsidian-hairline-strong);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.52);
+  background: #070709;
+}
+
+.light-stage .hero-media-frame {
+  border-color: var(--hairline-strong);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.11);
+  background: #F0F0F3;
+}
+
+.hero-media-frame video,
+.hero-media-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-media-frame img {
+  animation: appleOpticalDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes appleOpticalDrift {
+  0% { transform: scale(1.0) translate3d(0, 0, 0); filter: saturate(1.0); }
+  100% { transform: scale(1.045) translate3d(-0.8%, -0.6%, 0); filter: saturate(1.08); }
+}
+
+.hero-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.72) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: clamp(18px, 3vw, 32px);
+  gap: 16px;
+}
+
+.light-stage .hero-media-overlay {
+  background: linear-gradient(180deg, rgba(255,255,255,0) 35%, rgba(245,245,247,0.88) 100%);
+}
+
+/* ==========================================================================
+   BYOK / LIVE API SETTINGS MODAL DRAWER
+   ========================================================================== */
+
+.studio-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.studio-modal-backdrop[hidden] {
+  display: none;
+}
+
+.studio-modal {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 26px;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-float);
+  padding: 28px;
+}
+
+.studio-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.studio-modal-head h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.icon-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--porcelain);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.form-field {
+  margin-bottom: 14px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--porcelain);
+  color: var(--ink);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--apple-blue);
+  background: #FFFFFF;
+}
+
+.security-callout {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--apple-blue-soft);
+  color: #0B4A8B;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   STATUS TAGS & FOOTER
+   ========================================================================== */
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--hairline);
+  background: var(--porcelain);
+  color: var(--ink-secondary);
+}
+
+.tag-chip.positive { background: var(--signal-emerald-soft); color: #047857; border-color: rgba(16,185,129,0.25); }
+.tag-chip.negative { background: var(--signal-vermilion-soft); color: #B91C1C; border-color: rgba(229,72,46,0.28); }
+.tag-chip.neutral { background: rgba(110,110,115,0.11); color: #4B5563; border-color: rgba(110,110,115,0.22); }
+.tag-chip.critical { background: #E5482E; color: #FFFFFF; border-color: #E5482E; }
+.tag-chip.high { background: rgba(229,72,46,0.14); color: #C82811; border-color: rgba(229,72,46,0.3); }
+.tag-chip.medium { background: var(--signal-amber-soft); color: #B45309; border-color: rgba(245,158,11,0.3); }
+.tag-chip.blue { background: var(--apple-blue-soft); color: #0058B0; border-color: rgba(0,113,227,0.22); }
+
+.studio-footer {
+  padding: 36px 0 48px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.studio-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  .hero-media-frame {
+    aspect-ratio: 16 / 10;
+  }
+  .hero-media-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

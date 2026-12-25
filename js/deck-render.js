@@ -12,16 +12,16 @@ document.title = IS_PDF_EXPORT ? '徐闻君_作品集_4A编辑杂志版' : '徐�
 const DISPLAY_PHONE = IS_PDF_EXPORT ? D.profile.phone : '138-****-8585';
 const DISPLAY_PHONE_NOTE = IS_PDF_EXPORT ? D.profile.phone : '138-****-8585（完整号码见 PDF 版）';
 
-const SVG_FONT_SANS = "'Geist Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', sans-serif";
-const SVG_FONT_MONO = "'IBM Plex Mono', 'Noto Sans SC', 'Cascadia Mono', ui-monospace, monospace";
-const SVG_FONT_KPI = "'Barlow Condensed', 'Smiley Sans', 'Noto Sans SC', sans-serif";
+const SVG_FONT_SANS = "'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, sans-serif";
+const SVG_FONT_MONO = "'JetBrains Mono', 'Noto Sans SC', ui-monospace, monospace";
+const SVG_FONT_KPI = "'Syne', 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif";
 
 function slideFooter(pageNum, sectionLabel) {
   return `
     <footer class="s-footer">
-      <span>WENJUN XU · 徐闻君 — BRAND STRATEGY, IMC &amp; AIGC PORTFOLIO</span>
+      <span>WENJUN XU · 徐闻君 — BRAND STRATEGY, IMC &amp; AGENTIC AI PORTFOLIO</span>
       <span>${sectionLabel}</span>
-      <span class="tnum">${String(pageNum).padStart(2, '0')} / 13</span>
+      <span class="tnum">${String(pageNum).padStart(2, '0')} / 16</span>
     </footer>
   `;
 }
@@ -42,15 +42,15 @@ function renderSoepFlowSvg() {
             <polygon points="0 0, 8 3, 0 6" fill="#656159"/>
           </marker>
           <marker id="soep-arr-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-            <polygon points="0 0, 8 3, 0 6" fill="#BF4223"/>
+            <polygon points="0 0, 8 3, 0 6" fill="#E5482E"/>
           </marker>
           <marker id="soep-arr-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-            <polygon points="0 0, 8 3, 0 6" fill="#1E3A5F"/>
+            <polygon points="0 0, 8 3, 0 6" fill="#0071E3"/>
           </marker>
         </defs>
 
         <!-- Clean paper ground -->
-        <rect width="1320" height="164" fill="#F6F4EF"/>
+        <rect width="1320" height="164" fill="#F5F5F7"/>
 
         <!-- CONNECTORS (drawn before nodes, strictly orthogonal with r=8 bends) -->
         <!-- Shared -> Owned Hub top port (y=40 -> y=56) -->
@@ -58,68 +58,68 @@ function renderSoepFlowSvg() {
         <!-- Earned -> Owned Hub bottom port (y=112 -> y=96) -->
         <path d="M 244 108 L 300 108 Q 308 108 308 100 Q 308 92 316 92 L 368 92" fill="none" stroke="#656159" stroke-width="1.2" marker-end="url(#soep-arr)"/>
         <!-- Owned Hub -> Paid Retargeting (first-party signal) -->
-        <line x1="660" y1="72" x2="764" y2="72" stroke="#1E3A5F" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#soep-arr-link)"/>
+        <line x1="660" y1="72" x2="764" y2="72" stroke="#0071E3" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#soep-arr-link)"/>
         <!-- Paid -> Commercial Outcome -->
-        <line x1="1012" y1="72" x2="1104" y2="72" stroke="#BF4223" stroke-width="1.4" marker-end="url(#soep-arr-accent)"/>
+        <line x1="1012" y1="72" x2="1104" y2="72" stroke="#E5482E" stroke-width="1.4" marker-end="url(#soep-arr-accent)"/>
         <!-- Owned direct Test-Drive path underneath -->
-        <path d="M 516 120 L 516 144 Q 516 152 524 152 L 1204 152 Q 1212 152 1212 144 L 1212 124" fill="none" stroke="#BF4223" stroke-width="1.3" marker-end="url(#soep-arr-accent)"/>
+        <path d="M 516 120 L 516 144 Q 516 152 524 152 L 1204 152 Q 1212 152 1212 144 L 1212 124" fill="none" stroke="#E5482E" stroke-width="1.3" marker-end="url(#soep-arr-accent)"/>
 
         <!-- ARROW LABELS (opaque paper masks with >=8px clearance from stroke) -->
-        <rect x="252" y="14" width="60" height="12" rx="2" fill="#F6F4EF"/>
+        <rect x="252" y="14" width="60" height="12" rx="2" fill="#F5F5F7"/>
         <text x="282" y="23" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">PEER PROOF</text>
 
-        <rect x="252" y="116" width="60" height="12" rx="2" fill="#F6F4EF"/>
+        <rect x="252" y="116" width="60" height="12" rx="2" fill="#F5F5F7"/>
         <text x="282" y="125" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">3P REVIEW</text>
 
-        <rect x="676" y="50" width="76" height="12" rx="2" fill="#F6F4EF"/>
-        <text x="714" y="59" text-anchor="middle" fill="#1E3A5F" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">1P AUDIENCE</text>
+        <rect x="676" y="50" width="76" height="12" rx="2" fill="#F5F5F7"/>
+        <text x="714" y="59" text-anchor="middle" fill="#0071E3" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">1P AUDIENCE</text>
 
-        <rect x="1024" y="50" width="68" height="12" rx="2" fill="#F6F4EF"/>
-        <text x="1058" y="59" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">RETARGET</text>
+        <rect x="1024" y="50" width="68" height="12" rx="2" fill="#F5F5F7"/>
+        <text x="1058" y="59" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">RETARGET</text>
 
-        <rect x="780" y="130" width="196" height="12" rx="2" fill="#F6F4EF"/>
-        <text x="878" y="139" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">DIRECT TEST-DRIVE BOOKING</text>
+        <rect x="780" y="130" width="196" height="12" rx="2" fill="#F5F5F7"/>
+        <text x="878" y="139" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">DIRECT TEST-DRIVE BOOKING</text>
 
         <!-- NODES -->
         <!-- Node 1: Shared -->
-        <rect x="8" y="8" width="236" height="56" rx="6" fill="#F6F4EF"/>
-        <rect x="8" y="8" width="236" height="56" rx="6" fill="#FCFBF8" stroke="#151513" stroke-width="1"/>
+        <rect x="8" y="8" width="236" height="56" rx="6" fill="#F5F5F7"/>
+        <rect x="8" y="8" width="236" height="56" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1"/>
         <rect x="16" y="14" width="44" height="12" rx="2" fill="none" stroke="rgba(21,21,19,0.32)" stroke-width="0.8"/>
         <text x="38" y="23" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="7.5" letter-spacing="0.08em">SHARED</text>
-        <text x="126" y="38" text-anchor="middle" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="600">#TheSmartSwitch 车主共创</text>
+        <text x="126" y="38" text-anchor="middle" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="600">#TheSmartSwitch 车主共创</text>
         <text x="126" y="54" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="9">TikTok · IG Reels · Peer UGC</text>
 
         <!-- Node 2: Earned -->
-        <rect x="8" y="80" width="236" height="56" rx="6" fill="#F6F4EF"/>
-        <rect x="8" y="80" width="236" height="56" rx="6" fill="#FCFBF8" stroke="#151513" stroke-width="1"/>
+        <rect x="8" y="80" width="236" height="56" rx="6" fill="#F5F5F7"/>
+        <rect x="8" y="80" width="236" height="56" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1"/>
         <rect x="16" y="86" width="44" height="12" rx="2" fill="none" stroke="rgba(21,21,19,0.32)" stroke-width="0.8"/>
         <text x="38" y="95" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="7.5" letter-spacing="0.08em">EARNED</text>
-        <text x="126" y="110" text-anchor="middle" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="600">“Tech Without the Tax” 长测</text>
+        <text x="126" y="110" text-anchor="middle" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="600">“Tech Without the Tax” 长测</text>
         <text x="126" y="126" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="9">Finance &amp; Eco KOLs · YouTube</text>
 
         <!-- Node 3: Owned Hub (FOCAL ACCENT) -->
-        <rect x="372" y="24" width="288" height="96" rx="6" fill="#F6F4EF"/>
-        <rect x="372" y="24" width="288" height="96" rx="6" fill="rgba(191,66,35,0.08)" stroke="#BF4223" stroke-width="1.3"/>
+        <rect x="372" y="24" width="288" height="96" rx="6" fill="#F5F5F7"/>
+        <rect x="372" y="24" width="288" height="96" rx="6" fill="rgba(191,66,35,0.08)" stroke="#E5482E" stroke-width="1.3"/>
         <rect x="382" y="32" width="72" height="14" rx="2" fill="none" stroke="rgba(191,66,35,0.45)" stroke-width="0.8"/>
-        <text x="418" y="42" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="7.5" font-weight="700" letter-spacing="0.08em">OWNED HUB</text>
-        <text x="516" y="68" text-anchor="middle" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="14" font-weight="700">Westfield 零压体验 + 省油计算器</text>
+        <text x="418" y="42" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="7.5" font-weight="700" letter-spacing="0.08em">OWNED HUB</text>
+        <text x="516" y="68" text-anchor="middle" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="14" font-weight="700">Westfield 零压体验 + 省油计算器</text>
         <text x="516" y="88" text-anchor="middle" fill="#3F3D38" font-family="${SVG_FONT_SANS}" font-size="12">体验信任转译 · 高意向第一方留资中心</text>
-        <text x="516" y="106" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="9">BYD.COM.AU/SMARTSWITCH · 1P CRM</text>
+        <text x="516" y="106" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="9">BYD.COM.AU/SMARTSWITCH · 1P CRM</text>
 
         <!-- Node 4: Paid -->
-        <rect x="768" y="24" width="244" height="96" rx="6" fill="#F6F4EF"/>
-        <rect x="768" y="24" width="244" height="96" rx="6" fill="#FCFBF8" stroke="#1E3A5F" stroke-width="1.1"/>
+        <rect x="768" y="24" width="244" height="96" rx="6" fill="#F5F5F7"/>
+        <rect x="768" y="24" width="244" height="96" rx="6" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.1"/>
         <rect x="778" y="32" width="40" height="14" rx="2" fill="none" stroke="rgba(30,58,95,0.42)" stroke-width="0.8"/>
-        <text x="798" y="42" text-anchor="middle" fill="#1E3A5F" font-family="${SVG_FONT_MONO}" font-size="7.5" font-weight="700" letter-spacing="0.08em">PAID</text>
-        <text x="890" y="68" text-anchor="middle" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">Pump Shock 大屏 + 重定向</text>
+        <text x="798" y="42" text-anchor="middle" fill="#0071E3" font-family="${SVG_FONT_MONO}" font-size="7.5" font-weight="700" letter-spacing="0.08em">PAID</text>
+        <text x="890" y="68" text-anchor="middle" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">Pump Shock 大屏 + 重定向</text>
         <text x="890" y="88" text-anchor="middle" fill="#3F3D38" font-family="${SVG_FONT_SANS}" font-size="12">加油站实时价差触发 + 漏斗收口</text>
-        <text x="890" y="106" text-anchor="middle" fill="#1E3A5F" font-family="${SVG_FONT_MONO}" font-size="9">Suburban DOOH · Programmatic</text>
+        <text x="890" y="106" text-anchor="middle" fill="#0071E3" font-family="${SVG_FONT_MONO}" font-size="9">Suburban DOOH · Programmatic</text>
 
         <!-- Node 5: Outcome -->
-        <rect x="1108" y="24" width="204" height="96" rx="6" fill="#F6F4EF"/>
-        <rect x="1108" y="24" width="204" height="96" rx="6" fill="#151513" stroke="#151513" stroke-width="1"/>
+        <rect x="1108" y="24" width="204" height="96" rx="6" fill="#F5F5F7"/>
+        <rect x="1108" y="24" width="204" height="96" rx="6" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1"/>
         <text x="1210" y="46" text-anchor="middle" fill="#EAB364" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700" letter-spacing="0.1em">12-MO TARGET</text>
-        <text x="1210" y="76" text-anchor="middle" fill="#F6F4EF" font-family="${SVG_FONT_KPI}" font-size="30" font-weight="700">14% → 18%</text>
+        <text x="1210" y="76" text-anchor="middle" fill="#F5F5F7" font-family="${SVG_FONT_KPI}" font-size="30" font-weight="700">14% → 18%</text>
         <text x="1210" y="98" text-anchor="middle" fill="#D5CFC2" font-family="${SVG_FONT_SANS}" font-size="12">澳洲 EV 市占 · 50% 知名度</text>
       </svg>
     </div>
@@ -142,7 +142,7 @@ function renderCinemaPipelineSvg() {
           </marker>
         </defs>
 
-        <rect width="1320" height="192" fill="#0C0F14"/>
+        <rect width="1320" height="192" fill="#050507"/>
 
         <!-- CONNECTORS (drawn before nodes) -->
         <line x1="384" y1="68" x2="472" y2="68" stroke="#EAB364" stroke-width="1.4" marker-end="url(#cin-arr-gold)"/>
@@ -151,18 +151,18 @@ function renderCinemaPipelineSvg() {
         <path d="M 1124 128 L 1124 164 Q 1124 172 1116 172 L 204 172 Q 196 172 196 164 L 196 132" fill="none" stroke="#939EAE" stroke-width="1.1" stroke-dasharray="5,4" marker-end="url(#cin-arr)"/>
 
         <!-- MASKED ARROW LABELS (8px+ clearance from strokes) -->
-        <rect x="394" y="46" width="68" height="13" rx="2" fill="#0C0F14"/>
+        <rect x="394" y="46" width="68" height="13" rx="2" fill="#050507"/>
         <text x="428" y="55" text-anchor="middle" fill="#EAB364" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">0.1s CUES</text>
 
-        <rect x="854" y="46" width="68" height="13" rx="2" fill="#0C0F14"/>
+        <rect x="854" y="46" width="68" height="13" rx="2" fill="#050507"/>
         <text x="888" y="55" text-anchor="middle" fill="#EAB364" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">27 STEMS</text>
 
-        <rect x="512" y="148" width="296" height="14" rx="2" fill="#0C0F14"/>
+        <rect x="512" y="148" width="296" height="14" rx="2" fill="#050507"/>
         <text x="660" y="158" text-anchor="middle" fill="#ABB5C5" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.08em">ITERATIVE PASS · DIALOGUE SPACE &amp; SILENCE CHECK</text>
 
         <!-- STAGE 01: HUMAN -->
-        <rect x="12" y="12" width="372" height="116" rx="6" fill="#0C0F14"/>
-        <rect x="12" y="12" width="372" height="116" rx="6" fill="#131822" stroke="rgba(245,242,235,0.28)" stroke-width="1"/>
+        <rect x="12" y="12" width="372" height="116" rx="6" fill="#050507"/>
+        <rect x="12" y="12" width="372" height="116" rx="6" fill="#0E1015" stroke="rgba(245,242,235,0.28)" stroke-width="1"/>
         <rect x="24" y="22" width="112" height="15" rx="2" fill="none" stroke="rgba(245,242,235,0.28)" stroke-width="0.8"/>
         <text x="80" y="33" text-anchor="middle" fill="#D0D7E3" font-family="${SVG_FONT_MONO}" font-size="8" letter-spacing="0.08em">STAGE 01 · HUMAN</text>
         <text x="198" y="64" text-anchor="middle" fill="#F5F2EB" font-family="${SVG_FONT_SANS}" font-size="15.5" font-weight="700">叙事拆解与 0.1s 级 Spotting Notes</text>
@@ -170,7 +170,7 @@ function renderCinemaPipelineSvg() {
         <text x="198" y="110" text-anchor="middle" fill="#DFB26A" font-family="${SVG_FONT_MONO}" font-size="9.5">OUT: Spotting_Notes.pdf · Cue Map</text>
 
         <!-- STAGE 02: AI ENGINE (FOCAL ACCENT) -->
-        <rect x="476" y="12" width="368" height="116" rx="6" fill="#0C0F14"/>
+        <rect x="476" y="12" width="368" height="116" rx="6" fill="#050507"/>
         <rect x="476" y="12" width="368" height="116" rx="6" fill="rgba(234,179,100,0.10)" stroke="#EAB364" stroke-width="1.3"/>
         <rect x="488" y="22" width="116" height="15" rx="2" fill="none" stroke="rgba(234,179,100,0.55)" stroke-width="0.8"/>
         <text x="546" y="33" text-anchor="middle" fill="#EAB364" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700" letter-spacing="0.08em">STAGE 02 · AI MIDI</text>
@@ -179,8 +179,8 @@ function renderCinemaPipelineSvg() {
         <text x="660" y="110" text-anchor="middle" fill="#EAB364" font-family="${SVG_FONT_MONO}" font-size="9.5">OUT: 27 Independent Instrument Stems</text>
 
         <!-- STAGE 03: REAPER DAW -->
-        <rect x="936" y="12" width="372" height="116" rx="6" fill="#0C0F14"/>
-        <rect x="936" y="12" width="372" height="116" rx="6" fill="#131822" stroke="rgba(245,242,235,0.28)" stroke-width="1"/>
+        <rect x="936" y="12" width="372" height="116" rx="6" fill="#050507"/>
+        <rect x="936" y="12" width="372" height="116" rx="6" fill="#0E1015" stroke="rgba(245,242,235,0.28)" stroke-width="1"/>
         <rect x="948" y="22" width="128" height="15" rx="2" fill="none" stroke="rgba(245,242,235,0.28)" stroke-width="0.8"/>
         <text x="1012" y="33" text-anchor="middle" fill="#D0D7E3" font-family="${SVG_FONT_MONO}" font-size="8" letter-spacing="0.08em">STAGE 03 · REAPER</text>
         <text x="1122" y="64" text-anchor="middle" fill="#F5F2EB" font-family="${SVG_FONT_SANS}" font-size="15.5" font-weight="700">DAW 挂音源渲染与帧级混音同步</text>
@@ -242,7 +242,7 @@ function renderDawSvg(idSlug, title, subtitle, ticks, tracks, gapSpec = null) {
           const cw = Math.max(8, ((b - a) / 100) * laneW);
           return `
             <rect x="${cx.toFixed(1)}" y="${y + 2}" width="${cw.toFixed(1)}" height="13" rx="2" fill="${fillBase}" stroke="${strokeBase}" stroke-width="0.7"/>
-            <line x1="${(cx + 4).toFixed(1)}" y1="${y + 8.5}" x2="${(cx + cw - 4).toFixed(1)}" y2="${y + 8.5}" stroke="${tr.accent ? '#131822' : 'rgba(245,242,235,0.36)'}" stroke-width="1.2" stroke-dasharray="6,3,12,4"/>
+            <line x1="${(cx + 4).toFixed(1)}" y1="${y + 8.5}" x2="${(cx + cw - 4).toFixed(1)}" y2="${y + 8.5}" stroke="${tr.accent ? '#0E1015' : 'rgba(245,242,235,0.36)'}" stroke-width="1.2" stroke-dasharray="6,3,12,4"/>
           `;
         })
         .join('');
@@ -286,7 +286,7 @@ function renderDawSvg(idSlug, title, subtitle, ticks, tracks, gapSpec = null) {
               <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(248,113,113,0.42)" stroke-width="2"/>
             </pattern>
           </defs>
-          <rect width="1296" height="${totalH}" fill="#131822"/>
+          <rect width="1296" height="${totalH}" fill="#0E1015"/>
           <text x="4" y="16" fill="#939EAE" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.08em">TRACK / INSTRUMENT</text>
           ${gridLines}
           ${trackRows}
@@ -309,62 +309,62 @@ function renderNabUpgradeSvg() {
             <polygon points="0 0, 8 3, 0 6" fill="#656159"/>
           </marker>
           <marker id="nab-arr-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-            <polygon points="0 0, 8 3, 0 6" fill="#BF4223"/>
+            <polygon points="0 0, 8 3, 0 6" fill="#E5482E"/>
           </marker>
         </defs>
 
-        <rect width="1320" height="160" fill="#F6F4EF"/>
+        <rect width="1320" height="160" fill="#F5F5F7"/>
 
         <!-- CONNECTORS -->
         <line x1="280" y1="60" x2="364" y2="60" stroke="#656159" stroke-width="1.2" marker-end="url(#nab-arr)"/>
-        <line x1="652" y1="60" x2="736" y2="60" stroke="#BF4223" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#nab-arr-accent)"/>
-        <line x1="1016" y1="60" x2="1096" y2="60" stroke="#BF4223" stroke-width="1.4" marker-end="url(#nab-arr-accent)"/>
+        <line x1="652" y1="60" x2="736" y2="60" stroke="#E5482E" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#nab-arr-accent)"/>
+        <line x1="1016" y1="60" x2="1096" y2="60" stroke="#E5482E" stroke-width="1.4" marker-end="url(#nab-arr-accent)"/>
         <!-- Current passive gap path underneath -->
         <path d="M 510 108 L 510 136 Q 510 144 518 144 L 1196 144 Q 1204 144 1204 136 L 1204 112" fill="none" stroke="#656159" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#nab-arr)"/>
 
         <!-- MASKED LABELS (8px+ clearance) -->
-        <rect x="288" y="38" width="68" height="12" rx="2" fill="#F6F4EF"/>
+        <rect x="288" y="38" width="68" height="12" rx="2" fill="#F5F5F7"/>
         <text x="322" y="47" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">REACH</text>
 
-        <rect x="660" y="38" width="68" height="12" rx="2" fill="#F6F4EF"/>
-        <text x="694" y="47" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700" letter-spacing="0.06em">UPGRADE</text>
+        <rect x="660" y="38" width="68" height="12" rx="2" fill="#F5F5F7"/>
+        <text x="694" y="47" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700" letter-spacing="0.06em">UPGRADE</text>
 
-        <rect x="1024" y="38" width="64" height="12" rx="2" fill="#F6F4EF"/>
-        <text x="1056" y="47" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">EP03 HIT</text>
+        <rect x="1024" y="38" width="64" height="12" rx="2" fill="#F5F5F7"/>
+        <text x="1056" y="47" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">EP03 HIT</text>
 
-        <rect x="748" y="122" width="240" height="12" rx="2" fill="#F6F4EF"/>
+        <rect x="748" y="122" width="240" height="12" rx="2" fill="#F5F5F7"/>
         <text x="868" y="131" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5" letter-spacing="0.06em">CURRENT STATUS · PASSIVE RECALL ONLY</text>
 
         <!-- NODES -->
-        <rect x="12" y="12" width="268" height="96" rx="6" fill="#F6F4EF"/>
-        <rect x="12" y="12" width="268" height="96" rx="6" fill="#FCFBF8" stroke="#151513" stroke-width="1"/>
+        <rect x="12" y="12" width="268" height="96" rx="6" fill="#F5F5F7"/>
+        <rect x="12" y="12" width="268" height="96" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1"/>
         <rect x="22" y="20" width="76" height="14" rx="2" fill="none" stroke="rgba(21,21,19,0.32)" stroke-width="0.8"/>
         <text x="60" y="30" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="7.5" letter-spacing="0.08em">TOP FUNNEL</text>
-        <text x="146" y="60" text-anchor="middle" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">TV · BVOD · 影院 + 地标户外</text>
+        <text x="146" y="60" text-anchor="middle" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">TV · BVOD · 影院 + 地标户外</text>
         <text x="146" y="80" text-anchor="middle" fill="#3F3D38" font-family="${SVG_FONT_SANS}" font-size="12">Bolte Bridge / Glebe Silos</text>
         <text x="146" y="96" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5">Mental Availability Scale</text>
 
-        <rect x="368" y="12" width="284" height="96" rx="6" fill="#F6F4EF"/>
-        <rect x="368" y="12" width="284" height="96" rx="6" fill="#FCFBF8" stroke="#151513" stroke-width="1"/>
+        <rect x="368" y="12" width="284" height="96" rx="6" fill="#F5F5F7"/>
+        <rect x="368" y="12" width="284" height="96" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1"/>
         <rect x="378" y="20" width="94" height="14" rx="2" fill="none" stroke="rgba(21,21,19,0.32)" stroke-width="0.8"/>
         <text x="425" y="30" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="7.5" letter-spacing="0.08em">EXISTING SOEP</text>
-        <text x="510" y="60" text-anchor="middle" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">Meta &amp; Reels 序列化拆条</text>
+        <text x="510" y="60" text-anchor="middle" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">Meta &amp; Reels 序列化拆条</text>
         <text x="510" y="80" text-anchor="middle" fill="#3F3D38" font-family="${SVG_FONT_SANS}" font-size="12">EP01 Proud Parent → EP02 Savings</text>
         <text x="510" y="96" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5">Serialized Sequencing (Batra &amp; Keller)</text>
 
         <!-- FOCAL PROPOSAL NODE -->
-        <rect x="740" y="12" width="276" height="96" rx="6" fill="#F6F4EF"/>
-        <rect x="740" y="12" width="276" height="96" rx="6" fill="rgba(191,66,35,0.08)" stroke="#BF4223" stroke-width="1.3"/>
+        <rect x="740" y="12" width="276" height="96" rx="6" fill="#F5F5F7"/>
+        <rect x="740" y="12" width="276" height="96" rx="6" fill="rgba(191,66,35,0.08)" stroke="#E5482E" stroke-width="1.3"/>
         <rect x="750" y="20" width="118" height="14" rx="2" fill="none" stroke="rgba(191,66,35,0.5)" stroke-width="0.8"/>
-        <text x="809" y="30" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="7.5" font-weight="700" letter-spacing="0.08em">PROPOSED TRIGGER</text>
-        <text x="878" y="60" text-anchor="middle" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">实时搜索意图触发式叙事</text>
+        <text x="809" y="30" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="7.5" font-weight="700" letter-spacing="0.08em">PROPOSED TRIGGER</text>
+        <text x="878" y="60" text-anchor="middle" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">实时搜索意图触发式叙事</text>
         <text x="878" y="80" text-anchor="middle" fill="#3F3D38" font-family="${SVG_FONT_SANS}" font-size="12">捕捉购房/房贷检索 → 推送定制微剧</text>
-        <text x="878" y="96" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8.5">Search Signal × Dynamic Creative</text>
+        <text x="878" y="96" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8.5">Search Signal × Dynamic Creative</text>
 
-        <rect x="1100" y="12" width="208" height="96" rx="6" fill="#F6F4EF"/>
-        <rect x="1100" y="12" width="208" height="96" rx="6" fill="#151513" stroke="#151513" stroke-width="1"/>
+        <rect x="1100" y="12" width="208" height="96" rx="6" fill="#F5F5F7"/>
+        <rect x="1100" y="12" width="208" height="96" rx="6" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1"/>
         <text x="1204" y="36" text-anchor="middle" fill="#EAB364" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700" letter-spacing="0.1em">CONVERSION</text>
-        <text x="1204" y="66" text-anchor="middle" fill="#F6F4EF" font-family="${SVG_FONT_SANS}" font-size="15.5" font-weight="700">高意向金融留资</text>
+        <text x="1204" y="66" text-anchor="middle" fill="#F5F5F7" font-family="${SVG_FONT_SANS}" font-size="15.5" font-weight="700">高意向金融留资</text>
         <text x="1204" y="88" text-anchor="middle" fill="#D5CFC2" font-family="${SVG_FONT_SANS}" font-size="12">App 自助 + 人工顾问承接</text>
       </svg>
     </div>
@@ -383,68 +383,68 @@ function renderCrisisDynamicsSvg() {
             <polygon points="0 0, 8 3, 0 6" fill="#656159"/>
           </marker>
           <marker id="cr-arr-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-            <polygon points="0 0, 8 3, 0 6" fill="#BF4223"/>
+            <polygon points="0 0, 8 3, 0 6" fill="#E5482E"/>
           </marker>
         </defs>
 
-        <rect width="960" height="176" fill="#F6F4EF"/>
+        <rect width="960" height="176" fill="#F5F5F7"/>
 
         <!-- CONNECTORS (drawn before nodes, orthogonal r=8 bends, fanned ports on Stage 03) -->
         <line x1="216" y1="88" x2="272" y2="88" stroke="#656159" stroke-width="1.2" marker-end="url(#cr-arr)"/>
-        <line x1="484" y1="88" x2="540" y2="88" stroke="#BF4223" stroke-width="1.3" marker-end="url(#cr-arr-accent)"/>
+        <line x1="484" y1="88" x2="540" y2="88" stroke="#E5482E" stroke-width="1.3" marker-end="url(#cr-arr-accent)"/>
         <!-- Fanned outputs from Stage 03 right edge (x=712, ports y=72 and y=104) -->
-        <path d="M 712 72 L 732 72 Q 740 72 740 64 L 740 52 Q 740 44 748 44 L 776 44" fill="none" stroke="#1E3A5F" stroke-width="1.2" marker-end="url(#cr-arr)"/>
-        <path d="M 712 104 L 732 104 Q 740 104 740 112 L 740 124 Q 740 132 748 132 L 776 132" fill="none" stroke="#BF4223" stroke-width="1.3" marker-end="url(#cr-arr-accent)"/>
+        <path d="M 712 72 L 732 72 Q 740 72 740 64 L 740 52 Q 740 44 748 44 L 776 44" fill="none" stroke="#0071E3" stroke-width="1.2" marker-end="url(#cr-arr)"/>
+        <path d="M 712 104 L 732 104 Q 740 104 740 112 L 740 124 Q 740 132 748 132 L 776 132" fill="none" stroke="#E5482E" stroke-width="1.3" marker-end="url(#cr-arr-accent)"/>
 
         <!-- MASKED LABELS (8px clearance) -->
-        <rect x="220" y="66" width="48" height="12" rx="2" fill="#F6F4EF"/>
+        <rect x="220" y="66" width="48" height="12" rx="2" fill="#F5F5F7"/>
         <text x="244" y="75" text-anchor="middle" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8">FRICTION</text>
 
-        <rect x="490" y="66" width="44" height="12" rx="2" fill="#F6F4EF"/>
-        <text x="512" y="75" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">CRISIS</text>
+        <rect x="490" y="66" width="44" height="12" rx="2" fill="#F5F5F7"/>
+        <text x="512" y="75" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">CRISIS</text>
 
-        <rect x="744" y="24" width="32" height="12" rx="2" fill="#F6F4EF"/>
-        <text x="760" y="33" text-anchor="middle" fill="#1E3A5F" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">2-4H</text>
+        <rect x="744" y="24" width="32" height="12" rx="2" fill="#F5F5F7"/>
+        <text x="760" y="33" text-anchor="middle" fill="#0071E3" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">2-4H</text>
 
-        <rect x="744" y="140" width="32" height="12" rx="2" fill="#F6F4EF"/>
-        <text x="760" y="149" text-anchor="middle" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">24H</text>
+        <rect x="744" y="140" width="32" height="12" rx="2" fill="#F5F5F7"/>
+        <text x="760" y="149" text-anchor="middle" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">24H</text>
 
         <!-- STAGE 01 -->
-        <rect x="8" y="36" width="208" height="104" rx="6" fill="#F6F4EF"/>
-        <rect x="8" y="36" width="208" height="104" rx="6" fill="#FCFBF8" stroke="#151513" stroke-width="1"/>
+        <rect x="8" y="36" width="208" height="104" rx="6" fill="#F5F5F7"/>
+        <rect x="8" y="36" width="208" height="104" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1"/>
         <text x="20" y="54" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">01 · PROACTIVE</text>
-        <text x="20" y="76" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">Patagonia 主动蓄水</text>
+        <text x="20" y="76" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">Patagonia 主动蓄水</text>
         <text x="20" y="98" fill="#3F3D38" font-family="${SVG_FONT_SANS}" font-size="12">反消费叙事预存商誉</text>
         <text x="20" y="124" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5">Amini &amp; Bienstock (2018)</text>
 
         <!-- STAGE 02 -->
-        <rect x="276" y="36" width="208" height="104" rx="6" fill="#F6F4EF"/>
-        <rect x="276" y="36" width="208" height="104" rx="6" fill="#FCFBF8" stroke="#151513" stroke-width="1"/>
+        <rect x="276" y="36" width="208" height="104" rx="6" fill="#F5F5F7"/>
+        <rect x="276" y="36" width="208" height="104" rx="6" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="1"/>
         <text x="288" y="54" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">02 · PLATFORM LOGIC</text>
-        <text x="288" y="76" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">McDonald’s 话题劫持</text>
+        <text x="288" y="76" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">McDonald’s 话题劫持</text>
         <text x="288" y="98" fill="#3F3D38" font-family="${SVG_FONT_SANS}" font-size="12">#McDStories 变吐槽标签</text>
         <text x="288" y="124" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5">Van Dijck &amp; Poell (2013)</text>
 
         <!-- STAGE 03 (FOCAL) -->
-        <rect x="544" y="36" width="168" height="104" rx="6" fill="#F6F4EF"/>
-        <rect x="544" y="36" width="168" height="104" rx="6" fill="rgba(191,66,35,0.08)" stroke="#BF4223" stroke-width="1.3"/>
-        <text x="556" y="54" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">03 · SCCT REPAIR</text>
-        <text x="556" y="76" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">Pepsi 责任重建</text>
+        <rect x="544" y="36" width="168" height="104" rx="6" fill="#F5F5F7"/>
+        <rect x="544" y="36" width="168" height="104" rx="6" fill="rgba(191,66,35,0.08)" stroke="#E5482E" stroke-width="1.3"/>
+        <text x="556" y="54" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8" font-weight="700">03 · SCCT REPAIR</text>
+        <text x="556" y="76" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="13.5" font-weight="700">Pepsi 责任重建</text>
         <text x="556" y="98" fill="#3F3D38" font-family="${SVG_FONT_SANS}" font-size="12">按平台可供性分流</text>
-        <text x="556" y="124" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8.5">Coombs (2007/2017)</text>
+        <text x="556" y="124" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8.5">Coombs (2007/2017)</text>
 
         <!-- BRANCH A: X -->
-        <rect x="780" y="12" width="172" height="64" rx="6" fill="#F6F4EF"/>
-        <rect x="780" y="12" width="172" height="64" rx="6" fill="#FCFBF8" stroke="#1E3A5F" stroke-width="1.1"/>
-        <text x="792" y="32" fill="#1E3A5F" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">X / TWITTER</text>
-        <text x="792" y="52" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="700">事实定调 + 时间线</text>
+        <rect x="780" y="12" width="172" height="64" rx="6" fill="#F5F5F7"/>
+        <rect x="780" y="12" width="172" height="64" rx="6" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.1"/>
+        <text x="792" y="32" fill="#0071E3" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">X / TWITTER</text>
+        <text x="792" y="52" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="700">事实定调 + 时间线</text>
         <text x="792" y="68" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5">Thread · Media Citation</text>
 
         <!-- BRANCH B: IG REELS -->
-        <rect x="780" y="100" width="172" height="64" rx="6" fill="#F6F4EF"/>
-        <rect x="780" y="100" width="172" height="64" rx="6" fill="rgba(191,66,35,0.08)" stroke="#BF4223" stroke-width="1.2"/>
-        <text x="792" y="120" fill="#BF4223" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">INSTAGRAM REELS</text>
-        <text x="792" y="140" fill="#151513" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="700">CEO 真诚口播共情</text>
+        <rect x="780" y="100" width="172" height="64" rx="6" fill="#F5F5F7"/>
+        <rect x="780" y="100" width="172" height="64" rx="6" fill="rgba(191,66,35,0.08)" stroke="#E5482E" stroke-width="1.2"/>
+        <text x="792" y="120" fill="#E5482E" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">INSTAGRAM REELS</text>
+        <text x="792" y="140" fill="#1D1D1F" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="700">CEO 真诚口播共情</text>
         <text x="792" y="156" fill="#656159" font-family="${SVG_FONT_MONO}" font-size="8.5">Human Vulnerability</text>
       </svg>
     </div>
@@ -490,37 +490,110 @@ function renderOohConcept() {
 }
 
 /* ============================================================================
-   13-SLIDE EDITORIAL MAGAZINE × DARK CINEMA ARCHITECTURE
+   P12: BrandPulse AI 6-Node SCCT Crisis & UGC Routing DAG SVG
+   ============================================================================ */
+function renderBrandPulseDagSvg() {
+  return `
+    <div class="svg-stage">
+      <svg viewBox="0 0 1320 144" role="img" aria-label="BrandPulse AI 6-Node Dify Workflow DAG" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="bp-arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#A1A1A6"/>
+          </marker>
+          <marker id="bp-arr-hot" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#FF6B52"/>
+          </marker>
+          <marker id="bp-arr-ok" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#34D399"/>
+          </marker>
+        </defs>
+        <rect width="1320" height="144" fill="#050507"/>
+
+        <!-- Connectors -->
+        <line x1="184" y1="72" x2="224" y2="72" stroke="#A1A1A6" stroke-width="1.3" marker-end="url(#bp-arr)"/>
+        <line x1="408" y1="72" x2="448" y2="72" stroke="#FF6B52" stroke-width="1.4" marker-end="url(#bp-arr-hot)"/>
+        <!-- Top branch: Low/Med UGC -->
+        <path d="M 596 52 L 620 52 Q 628 52 628 44 L 628 36 Q 628 28 636 28 L 664 28" fill="none" stroke="#34D399" stroke-width="1.3" marker-end="url(#bp-arr-ok)"/>
+        <!-- Bottom branch: High/Critical Crisis RAG -->
+        <path d="M 596 92 L 620 92 Q 628 92 628 100 L 628 104 Q 628 112 636 112 L 664 112" fill="none" stroke="#FF6B52" stroke-width="1.5" marker-end="url(#bp-arr-hot)"/>
+        <line x1="864" y1="112" x2="904" y2="112" stroke="#FF6B52" stroke-width="1.4" marker-end="url(#bp-arr-hot)"/>
+        <line x1="1104" y1="112" x2="1140" y2="112" stroke="#34D399" stroke-width="1.4" marker-end="url(#bp-arr-ok)"/>
+
+        <!-- Nodes -->
+        <rect x="8" y="34" width="176" height="76" rx="10" fill="#0E1015" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+        <text x="20" y="53" fill="#A1A1A6" font-family="${SVG_FONT_MONO}" font-size="8.5">START · SIGNAL</text>
+        <text x="20" y="74" fill="#F5F5F7" font-family="${SVG_FONT_SANS}" font-size="13" font-weight="700">社媒评论 / 危机事件</text>
+        <text x="20" y="94" fill="#A1A1A6" font-family="${SVG_FONT_MONO}" font-size="9">YT · Reddit · X · IG</text>
+
+        <rect x="228" y="34" width="180" height="76" rx="10" fill="#0E1015" stroke="#60A5FA" stroke-width="1.2"/>
+        <text x="240" y="53" fill="#60A5FA" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">01 · CLASSIFY</text>
+        <text x="240" y="74" fill="#F5F5F7" font-family="${SVG_FONT_SANS}" font-size="13" font-weight="700">情感 + 澳洲反讽校准</text>
+        <text x="240" y="94" fill="#A1A1A6" font-family="${SVG_FONT_MONO}" font-size="9">Strict JSON · Few-Shot</text>
+
+        <rect x="452" y="34" width="144" height="76" rx="10" fill="rgba(229,72,46,0.12)" stroke="#FF6B52" stroke-width="1.3"/>
+        <text x="464" y="53" fill="#FF6B52" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">02 · ROUTER</text>
+        <text x="464" y="74" fill="#F5F5F7" font-family="${SVG_FONT_SANS}" font-size="13" font-weight="700">SCCT 风险路由</text>
+        <text x="464" y="94" fill="#FFB3A7" font-family="${SVG_FONT_MONO}" font-size="9">MONITOR vs ESCALATE</text>
+
+        <!-- Branch 3A -->
+        <rect x="668" y="6" width="436" height="46" rx="10" fill="rgba(16,185,129,0.08)" stroke="rgba(52,211,153,0.45)" stroke-width="1"/>
+        <text x="682" y="25" fill="#34D399" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">BRANCH 3A · LOW/MED RISK (零告警疲劳)</text>
+        <text x="682" y="42" fill="#E5E7EB" font-family="${SVG_FONT_SANS}" font-size="12">正向/中性声量 → 提炼 #TheSmartSwitch UGC 选题与自然互动回复</text>
+
+        <!-- Branch 3B -> 04 -> 05 -->
+        <rect x="668" y="74" width="196" height="64" rx="10" fill="#0E1015" stroke="#FF6B52" stroke-width="1.2"/>
+        <text x="680" y="92" fill="#FF6B52" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">03B · RAG (TOP-K=4)</text>
+        <text x="680" y="111" fill="#F5F5F7" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="700">召回 SCCT + BYD 红线</text>
+        <text x="680" y="128" fill="#A1A1A6" font-family="${SVG_FONT_MONO}" font-size="8.5">12 Chunks · Threshold 0.55</text>
+
+        <rect x="908" y="74" width="196" height="64" rx="10" fill="#0E1015" stroke="#60A5FA" stroke-width="1.2"/>
+        <text x="920" y="92" fill="#60A5FA" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">04 · DUAL GENERATOR</text>
+        <text x="920" y="111" fill="#F5F5F7" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="700">X 2–4h + IG 24h 口播</text>
+        <text x="920" y="128" fill="#A1A1A6" font-family="${SVG_FONT_MONO}" font-size="8.5">Thread · Reels · Paid Stop</text>
+
+        <rect x="1144" y="74" width="168" height="64" rx="10" fill="rgba(16,185,129,0.12)" stroke="#34D399" stroke-width="1.3"/>
+        <text x="1156" y="92" fill="#34D399" font-family="${SVG_FONT_MONO}" font-size="8.5" font-weight="700">05 · CRITIC AUDIT</text>
+        <text x="1156" y="111" fill="#F5F5F7" font-family="${SVG_FONT_SANS}" font-size="12.5" font-weight="700">Anti-PR-Speak 质检</text>
+        <text x="1156" y="128" fill="#34D399" font-family="${SVG_FONT_MONO}" font-size="8.5">0–100 Score · Pass ≥80</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   16-SLIDE APPLE KEYNOTE × EDITORIAL MONOGRAPH ARCHITECTURE
    ============================================================================ */
 
 function buildDeckSlides() {
-  const { profile, toc, byd, scoring, nab, crisis, trackRecord } = D;
+  const { profile, toc, byd, scoring, nab, crisis, brandpulse, brieflens, trackRecord } = D;
 
   return `
     <!-- P01 COVER -->
     <section class="slide" data-slide="1">
       <div class="cover-topbar">
         <span>PORTFOLIO MONOGRAPH · EDITION 2026</span>
-        <span>BRAND STRATEGY · INTEGRATED MARKETING · AIGC PRODUCTION</span>
+        <span>BRAND STRATEGY · INTEGRATED MARKETING · AGENTIC AI SYSTEMS</span>
         <span>MELBOURNE / CHINA</span>
       </div>
 
       <div class="cover-grid">
         <div class="cover-left">
           <div>
-            <div class="cover-edition">SELECTED WORKS · 求职方向：4A / 公关营销 Agency · 出海与消费品牌市场部</div>
+            <div class="cover-edition">SELECTED WORKS · 求职方向：4A / 公关营销 Agency · 出海与消费品牌市场部 · AI 应用策略与产品</div>
             <h1 class="cover-masthead">${profile.nameCn}</h1>
             <div class="cover-name-en">${profile.nameEn}</div>
-            <p class="cover-thesis">兼具海外传媒策略框架、本土采编实感<br />与 AI 音画生产流的复合型品牌传播候选人。</p>
+            <p class="cover-thesis">兼具海外整合营销策略框架、本土采编实感<br />与 AI Agent 产品化落地能力的复合型品牌传播候选人。</p>
           </div>
 
           <div class="cover-scope-list">
             <div class="cover-scope-item"><span>01</span><strong>BYD Australia IMC 全案策划</strong></div>
-            <div class="cover-scope-item"><span>02</span><strong>AI 影视配乐 27 轨工作流</strong></div>
+            <div class="cover-scope-item"><span>02</span><strong>AI 影视配乐 27 轨生产流</strong></div>
             <div class="cover-scope-item"><span>03</span><strong>NAB 4A 战役拆解与增量提案</strong></div>
             <div class="cover-scope-item"><span>04</span><strong>SCCT 社媒危机公关策略矩阵</strong></div>
-            <div class="cover-scope-item"><span>05</span><strong>本土采编实战与小红书平台研究</strong></div>
-            <div class="cover-scope-item"><span style="font-family:var(--font-mono);font-style:normal;font-size:10.5px;">WEB</span><span class="mono" style="color:var(--ink-muted);font-style:normal;font-size:12px;font-weight:500;">orpheusss.github.io ↗</span></div>
+            <div class="cover-scope-item"><span style="color:var(--accent-2);">05</span><strong>BrandPulse AI · 舆情危机决策系统</strong></div>
+            <div class="cover-scope-item"><span style="color:var(--accent-2);">06</span><strong>BriefLens AI · 4A 英文研报溯源引擎</strong></div>
+            <div class="cover-scope-item"><span>07</span><strong>本土采编实战与小红书平台研究</strong></div>
+            <div class="cover-scope-item"><span style="font-family:var(--font-mono);font-style:normal;font-size:10px;">LIVE</span><span class="mono" style="color:var(--accent-2);font-style:normal;font-size:11.5px;font-weight:600;">orpheusss.github.io ↗</span></div>
           </div>
         </div>
 
@@ -528,12 +601,12 @@ function buildDeckSlides() {
           <div>
             <div class="cover-strip-grid">
               <img class="editorial-photo" src="assets/images/folio/01-byd.jpg" alt="BYD Australia Strategy Visual" style="object-position:center 55%;" />
-              <img class="editorial-photo" src="assets/images/cues/cue-04-walle.jpg" alt="AI Film Scoring Cinema Keyframe" style="object-position:center 40%;" />
-              <img class="editorial-photo" src="assets/images/folio/06-nab.jpg" alt="NAB Brand Storytelling Visual" style="object-position:center 40%;" />
+              <img class="editorial-photo" src="assets/images/folio/10-brandpulse.jpg" alt="BrandPulse AI Obsidian Optical Prism" style="object-position:center 50%;" />
+              <img class="editorial-photo" src="assets/images/folio/12-brieflens.jpg" alt="BriefLens AI Porcelain Crystal Lens" style="object-position:center 50%;" />
             </div>
             <div class="photo-caption">
-              <span>STRATEGY · SONIC · EDITORIAL</span>
-              <span>05 SELECTED CHAPTERS</span>
+              <span>STRATEGY · AGENTIC AI · EDITORIAL</span>
+              <span>07 SELECTED CHAPTERS · 16 PAGES</span>
             </div>
           </div>
 
@@ -557,7 +630,7 @@ function buildDeckSlides() {
           <div class="kicker">00 · PROFILE &amp; CONTENTS</div>
           <h2 class="s-title">能力坐标与作品集索引 <span class="s-head-italic">Profile &amp; Index</span></h2>
         </div>
-        <span class="s-head-meta">海外策略科班 × 本土采编实感 × AIGC 生产流</span>
+        <span class="s-head-meta">海外策略科班 × AI Agent 产品化 × 本土采编实感</span>
       </header>
 
       <div class="s-body">
@@ -580,11 +653,11 @@ function buildDeckSlides() {
 
           <div class="toc-column">
             <div>
-              <div class="kicker" style="margin-bottom:10px;">CONTENTS · 精选章节目录</div>
+              <div class="kicker" style="margin-bottom:8px;">CONTENTS · 精选章节目录（点击直达对应页面）</div>
               ${toc
                 .map(
                   (t, idx) => {
-                    const targetSlide = [3, 6, 9, 11, 12][idx] || 1;
+                    const targetSlide = [3, 6, 9, 11, 12, 14, 15][idx] || 1;
                     return `
                 <div class="toc-row" data-jump="${targetSlide}" title="点击跳转至第 ${targetSlide} 页">
                   <div class="toc-num">${t.num}</div>
@@ -602,7 +675,7 @@ function buildDeckSlides() {
 
             <div class="colophon-bar">
               <span><strong>核心修读：</strong>Qualitative Media Research (78) · Marketing Communications · Global Media</span>
-              <span class="mono" style="color:var(--accent);font-weight:600;white-space:nowrap;">13 PAGES · 16:9</span>
+              <span class="mono" style="color:var(--accent);font-weight:700;white-space:nowrap;">16 PAGES · 16:9</span>
             </div>
           </div>
         </div>
@@ -732,7 +805,7 @@ function buildDeckSlides() {
               .map(
                 (item) => `
               <div>
-                <div style="font-size:12.5px;font-weight:700;color:#F6F4EF;margin-bottom:4px;">${item.term}</div>
+                <div style="font-size:12.5px;font-weight:700;color:#F5F5F7;margin-bottom:4px;">${item.term}</div>
                 <div style="font-size:11.8px;color:#C9C3B8;line-height:1.5;">${item.desc}</div>
               </div>`
               )
@@ -1209,11 +1282,284 @@ function buildDeckSlides() {
       ${slideFooter(11, 'CASE 04 · PR & CRISIS STRATEGY MATRIX')}
     </section>
 
-    <!-- P12 LOCAL PRACTICE & RESEARCH (ASYMMETRIC PHOTO + SIDEBAR SPREAD) -->
-    <section class="slide" data-slide="12">
+    <!-- P12 CASE 05 BRANDPULSE AI (1/2): ARCHITECTURE & LIVE SANDBOX (OBSIDIAN PRO STUDIO) -->
+    <section class="slide cinema" data-slide="12">
       <header class="s-head">
         <div class="s-head-left">
-          <div class="kicker">05 · SELECTED LOCAL PRACTICE &amp; RESEARCH</div>
+          <div class="kicker">CASE 05 · AGENTIC AI PRODUCTIZATION (1 / 2)</div>
+          <h2 class="s-title">BrandPulse AI：出海品牌舆情监测与 SCCT 危机决策系统</h2>
+        </div>
+        <a href="${profile.brandpulseUrl}" target="_blank" class="s-head-link">
+          在线体验 BrandPulse AI 危机沙盘 ↗ apps/brandpulse/
+        </a>
+      </header>
+
+      <div class="s-body" style="gap:12px;">
+        <div class="rule-strip kpi-ledger-4">
+          ${brandpulse.metrics
+            .map(
+              (m, idx) => `
+            <div class="kpi-cell">
+              <div class="kpi-num ${idx >= 2 ? 'focal' : ''}">${m.value}</div>
+              <div class="kpi-label">${m.label}</div>
+              <div class="kpi-sub">${m.sub}</div>
+            </div>`
+            )
+            .join('')}
+        </div>
+
+        ${renderBrandPulseDagSvg()}
+
+        <div class="agent-split-grid">
+          <div class="agent-bento-dark" style="padding:14px 18px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="mono" style="font-size:9.5px;color:var(--cinema-accent);font-weight:700;">STRATEGY → EXECUTABLE SYSTEM · 产品破题</span>
+                <span class="agent-cite-tag dark">DIFY WORKFLOW DSL</span>
+              </div>
+              <p class="s-text" style="font-size:12px;line-height:1.52;">
+                直接承接 Case 01（BYD 态度层舆情 KPI）与 Case 04（SCCT 危机矩阵）：将原本停留在 PPT 里的公关框架工程化为 <strong>6 节点可控状态机</strong>，破解跨平台声量分散、澳洲式反讽漏报及“冷通稿长图”引发二次反噬三大商业痛点。
+              </p>
+            </div>
+            <img class="editorial-photo" src="assets/images/folio/10-brandpulse.jpg" alt="BrandPulse AI Optical Titanium Prism" style="height:112px;object-position:center 52%;" />
+          </div>
+
+          <div class="agent-bento-dark" style="padding:14px 18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="mono" style="font-size:9.5px;color:#60A5FA;font-weight:700;">LIVE CRISIS OUTPUT SPECIMEN · 悉尼车库谣言实测输出</span>
+              <span class="agent-cite-tag emerald">ANTI-PR-SPEAK: 96/100</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;">
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-left:2.5px solid #60A5FA;border-radius:10px;padding:10px 12px;">
+                <div class="mono" style="font-size:9px;color:#60A5FA;margin-bottom:4px;">X / TWITTER · GOLDEN 2–4H</div>
+                <p class="s-text" style="font-size:11.3px;line-height:1.48;">
+                  自动定级 <strong>Victim 簇</strong>（不盲目背锅致歉），秒级输出 4 条结构化事实 Thread：同步联系 NSW Fire &amp; Rescue 核查进度 + 4 小时更新承诺 + ANCAP 五星/刀片电池官方核验入口。
+                </p>
+              </div>
+              <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-left:2.5px solid #FF6B52;border-radius:10px;padding:10px 12px;">
+                <div class="mono" style="font-size:9px;color:#FF8F7A;margin-bottom:4px;">INSTAGRAM REELS · WITHIN 24H</div>
+                <p class="s-text" style="font-size:11.3px;line-height:1.48;">
+                  输出 48s 自然光工程负责人手持口播大纲（严禁提词器官腔），配 <strong>Paid Media 暂停悉尼高危点位投放</strong>指令，全链路引用 <code>[SCCT-01][BYD-03][CASE-03]</code>。
+                </p>
+              </div>
+            </div>
+            <div class="mono" style="font-size:10px;color:var(--cinema-ink-muted);display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);padding-top:7px;">
+              <span>双模零泄漏架构：本地 TF-IDF RAG 零宕机演示 × sessionStorage BYOK 实时 API</span>
+              <span style="color:#34D399;">0 HARDCODED KEYS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${slideFooter(12, 'CASE 05 · BRANDPULSE AI AGENT (1/2)')}
+    </section>
+
+    <!-- P13 CASE 05 BRANDPULSE AI (2/2): RAG ARCHITECTURE & REAL 30-CASE EVAL (OBSIDIAN PRO STUDIO) -->
+    <section class="slide cinema" data-slide="13">
+      <header class="s-head">
+        <div class="s-head-left">
+          <div class="kicker">CASE 05 · AGENTIC AI PRODUCTIZATION (2 / 2)</div>
+          <h2 class="s-title">分块 RAG 知识架构与 30 题真实 Live Eval 量化闭环</h2>
+        </div>
+        <span class="s-head-meta">GEMINI-3.5-FLASH-LITE LIVE BENCHMARK · N = 30</span>
+      </header>
+
+      <div class="s-body" style="gap:12px;">
+        <div class="agent-split-grid">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;">
+            <div class="agent-bento-dark">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-size:9.5px;color:var(--cinema-accent);font-weight:700;">STRUCTURED RAG KNOWLEDGE BASE · 3 DOCS / 12 CHUNKS</span>
+                <span class="mono" style="font-size:9.5px;color:var(--cinema-ink-muted);">TOP-K=4 · SCORE ≥0.55</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+                ${brandpulse.kbDocs
+                  .map(
+                    (kb) => `
+                  <div style="background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:8px 11px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+                      <strong style="font-size:12px;color:#FFFFFF;">${kb.name}</strong>
+                      <span class="agent-cite-tag dark">${kb.id}</span>
+                    </div>
+                    <p class="s-text" style="font-size:11.2px;line-height:1.45;">${kb.detail}</p>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="agent-bento-dark" style="padding:12px 16px;">
+              <img class="editorial-photo" src="assets/images/folio/11-brandpulse-scct.jpg" alt="BrandPulse SCCT Signal Transformation" style="height:108px;object-position:center;" />
+              <div class="mono" style="font-size:9.5px;color:var(--cinema-ink-muted);display:flex;justify-content:space-between;">
+                <span>COOMBS SCCT × PLATFORM AFFORDANCES</span>
+                <span style="color:#FF8F7A;">TURBULENCE → CALIBRATED TRUST</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;">
+            <div class="agent-bento-dark">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span class="mono" style="font-size:9.5px;color:#34D399;font-weight:700;">LIVE BENCHMARK · BASELINE 裸模型 vs BRANDPULSE RAG</span>
+                <span class="agent-cite-tag emerald">REAL MEASURED DATA</span>
+              </div>
+              <div style="margin-top:4px;">
+                ${brandpulse.evalMetrics
+                  .map(
+                    (em) => `
+                  <div class="agent-eval-bar-row">
+                    <span style="color:var(--cinema-ink);font-weight:600;">${em.label}</span>
+                    <div class="agent-bar-tracks">
+                      <div class="agent-bar-track"><div class="agent-bar-fill-base" style="width:${em.base}%;"></div></div>
+                      <div class="agent-bar-track"><div class="agent-bar-fill-wf" style="width:${em.wf}%;"></div></div>
+                    </div>
+                    <span class="mono tnum" style="text-align:right;color:#34D399;font-weight:700;">${em.wf}% <span style="font-size:9.5px;color:var(--cinema-ink-muted);">(${em.delta})</span></span>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+              <div class="mono" style="font-size:9.5px;color:var(--cinema-ink-muted);">
+                灰条 = Baseline 单次 Prompt · 红条 = BrandPulse 6 节点 SCCT-RAG 工作流（含 6 题澳洲反讽陷阱与 8 题原产地偏见样本）
+              </div>
+            </div>
+
+            <div class="agent-bento-dark" style="flex:1;justify-content:flex-start;gap:10px;">
+              <div class="mono" style="font-size:9.5px;color:#60A5FA;font-weight:700;">ERROR ANALYSIS · 高频 BAD CASE 纠偏复盘</div>
+              <table class="agent-mini-table">
+                <thead>
+                  <tr>
+                    <th style="width:14%;">Case</th>
+                    <th style="width:28%;">陷阱类型</th>
+                    <th style="width:58%;">工作流纠偏机制</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${brandpulse.badCases
+                    .map(
+                      (bc) => `
+                    <tr>
+                      <td class="mono" style="color:#FF8F7A;font-weight:700;">${bc.id}</td>
+                      <td style="color:#FFFFFF;font-weight:600;">${bc.trap}</td>
+                      <td style="color:var(--cinema-ink-sec);">${bc.fix}</td>
+                    </tr>`
+                    )
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-bar" style="padding:10px 18px;">
+          <p class="s-text" style="font-size:12px;color:var(--cinema-ink);">
+            <strong style="color:var(--cinema-accent);">复合岗位迁移价值：</strong>投递 <strong>4A / 品牌公关部</strong> 时展现“把 SCCT 策略变为 2 小时应急提效系统”的降维能力；投递 <strong>AI 产品 / 增长</strong> 时完整覆盖 PRD 定义、Dify DAG 编排、分块 RAG 与 30 题真实 Eval 迭代闭环。
+          </p>
+        </div>
+      </div>
+
+      ${slideFooter(13, 'CASE 05 · BRANDPULSE AI EVAL & RAG (2/2)')}
+    </section>
+
+    <!-- P14 CASE 06 BRIEFLENS AI (APPLE PORCELAIN LIGHT STUDIO) -->
+    <section class="slide" data-slide="14">
+      <header class="s-head">
+        <div class="s-head-left">
+          <div class="kicker" style="color:var(--accent-2);">CASE 06 · GROUNDED DOCUMENT RAG × ANTI-HALLUCINATION AGENT</div>
+          <h2 class="s-title">BriefLens AI：4A 英文行业研报速读与段落级溯源引擎</h2>
+        </div>
+        <a href="${profile.brieflensUrl}" target="_blank" class="s-head-link" style="color:var(--accent-2);">
+          打开 BriefLens AI 溯源工作室 ↗ apps/brieflens/
+        </a>
+      </header>
+
+      <div class="s-body" style="gap:12px;">
+        <div class="rule-strip kpi-ledger-4">
+          ${brieflens.metrics
+            .map(
+              (m, idx) => `
+            <div class="kpi-cell">
+              <div class="kpi-num" style="color:${idx < 2 ? 'var(--accent-2)' : 'var(--ink)'};">${m.value}</div>
+              <div class="kpi-label">${m.label}</div>
+              <div class="kpi-sub">${m.sub}</div>
+            </div>`
+            )
+            .join('')}
+        </div>
+
+        <div class="agent-split-grid">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;">
+            <div class="agent-bento-light" style="padding:14px 18px;">
+              <img class="editorial-photo" src="assets/images/folio/12-brieflens.jpg" alt="BriefLens AI Apple Crystal Lens Optical Visual" style="height:156px;object-position:center 48%;" />
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 4px;">
+                  <span class="mono" style="font-size:9.5px;color:var(--accent-2);font-weight:700;">4-NODE DETERMINISTIC PIPELINE · 杜绝提案编造数字</span>
+                  <span class="agent-cite-tag">DIFY CODE + VERIFIER</span>
+                </div>
+                <p class="s-text" style="font-size:12px;line-height:1.55;">
+                  针对 4A 策略研报研究“大模型总结无法核查原句、缺数时顺口编造市占率”痛点：由 <strong>Python Code 节点确定性注入 <code>[P01-§1]</code> 锚点</strong> → 抽取中英双语 Brief（SWOT / Persona / SOEP）→ 独立忠实度校验节点强制对未提及指标返回 <code>NOT_SPECIFIED_IN_SOURCE</code>。
+                </p>
+              </div>
+            </div>
+
+            <div class="agent-bento-light" style="padding:12px 18px;">
+              <div class="mono" style="font-size:9.5px;color:var(--accent-2);font-weight:700;margin-bottom:6px;">LIVE 15-CASE FAITHFULNESS EVAL（GEMINI-3.5-FLASH-LITE）</div>
+              ${brieflens.evalMetrics
+                .map(
+                  (em) => `
+                <div class="agent-eval-bar-row" style="margin-bottom:7px;">
+                  <span style="color:var(--ink);font-weight:600;font-size:11.2px;">${em.label}</span>
+                  <div class="agent-bar-tracks">
+                    <div class="agent-bar-track light"><div class="agent-bar-fill-base" style="width:${Math.max(4, em.base)}%;"></div></div>
+                    <div class="agent-bar-track light"><div class="agent-bar-fill-blue" style="width:${em.wf}%;"></div></div>
+                  </div>
+                  <span class="mono tnum" style="text-align:right;color:var(--accent-2);font-weight:700;">${em.wf}%</span>
+                </div>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;">
+            <div class="agent-bento-light">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-size:9.5px;color:var(--accent-2);font-weight:700;">CURATED ENGLISH REPORT CORPUS · 三大行业精选范本</span>
+                <span class="agent-cite-tag">支持拖拽导入 + MD 导出</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;margin-top:4px;">
+                ${brieflens.reports
+                  .map(
+                    (rep, i) => `
+                  <div style="background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:10px 13px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">
+                      <span class="mono" style="font-size:9px;color:var(--accent-2);font-weight:700;">0${i + 1} · ${rep.tag}</span>
+                      <span class="agent-cite-tag">[P01-§1] → [P02-§3]</span>
+                    </div>
+                    <div style="font-weight:700;font-size:12.6px;color:var(--ink);margin-bottom:3px;">${rep.title}</div>
+                    <p class="s-text" style="font-size:11.5px;line-height:1.45;">${rep.note}</p>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="callout-bar" style="border-left-color:var(--accent-2);padding:12px 16px;">
+              <div class="mono" style="font-size:9.5px;color:var(--accent-2);font-weight:700;margin-bottom:4px;">INTERACTIVE GROUNDING UX · 点击溯源与零幻觉体验</div>
+              <p class="s-text" style="font-size:12px;line-height:1.54;color:var(--ink);">
+                在线工作台采用双栏对照交互：点击右侧任意蓝色 <code>[P02-§1]</code> 引用标签，左侧英文原文自动平滑滚动并高亮对应实证段落；面对“昆士兰 Q4 净利润率 / 小红书欧洲月活 / 代理商佣金率”等原文缺失陷阱题，实测 <strong>100% 触发结构化拒答护栏</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${slideFooter(14, 'CASE 06 · BRIEFLENS AI GROUNDED RAG')}
+    </section>
+
+    <!-- P15 LOCAL PRACTICE & RESEARCH (ASYMMETRIC PHOTO + SIDEBAR SPREAD) -->
+    <section class="slide" data-slide="15">
+      <header class="s-head">
+        <div class="s-head-left">
+          <div class="kicker">07 · SELECTED LOCAL PRACTICE &amp; RESEARCH</div>
           <h2 class="s-title">本土采编实战、小红书平台研究与跨文化经历</h2>
         </div>
         <span class="s-head-meta">与简历 100% 闭环对齐 · EDITORIAL &amp; RESEARCH</span>
@@ -1264,38 +1610,38 @@ function buildDeckSlides() {
         </div>
       </div>
 
-      ${slideFooter(12, 'SELECTED PRACTICE & RESEARCH')}
+      ${slideFooter(15, 'SELECTED PRACTICE & RESEARCH')}
     </section>
 
-    <!-- P13 BACK COVER -->
-    <section class="slide" data-slide="13">
+    <!-- P16 BACK COVER -->
+    <section class="slide" data-slide="16">
       <div class="cover-topbar">
         <span>THANK YOU FOR READING · 感谢审阅</span>
-        <span>COLOPHON &amp; CONTACT</span>
+        <span>COLOPHON &amp; INTERACTIVE ECOSYSTEM</span>
         <span>WENJUN XU · 2026</span>
       </div>
 
       <div class="p13-grid">
         <div>
-          <h2 style="font-family:var(--font-editorial-display);font-size:56px;font-weight:400;line-height:1.18;letter-spacing:0.01em;">
-            期待与您一起，<br />做出有策略、有温度的<br />品牌好内容。
+          <h2 style="font-family:var(--font-editorial-display);font-size:50px;font-weight:700;line-height:1.15;letter-spacing:-0.02em;">
+            期待与您一起，<br />做出有策略、有温度的<br />AI 时代品牌好内容。
           </h2>
-          <div style="font-family:var(--font-quote);font-style:italic;font-size:24px;color:var(--accent);margin-top:8px;">
-            Strategy with Craft, Storytelling with Empathy.
+          <div style="font-family:var(--font-quote);font-style:italic;font-size:25px;color:var(--accent-2);margin-top:8px;">
+            Strategy with Craft, Engineered as Live Agent Systems.
           </div>
-          <p class="editorial-quote-body" style="font-size:14.8px;color:var(--ink-secondary);margin-top:14px;max-width:560px;line-height:1.65;">
-            本作品集同步配有<strong>在线互动网页版</strong>，可直接播放 4 支 AI 影视配乐完整成片，<br />并体验 BYD 省油减碳计算器 Demo。
+          <p style="font-size:14px;color:var(--ink-secondary);margin-top:14px;max-width:580px;line-height:1.68;">
+            本作品集配套<strong>全链路在线互动体验站</strong>，扫码或点击直达：播放 4 支 AI 影视配乐成片、实时测算 BYD 省油账单，并现场体验 <strong>BrandPulse AI 危机沙盘</strong> 与 <strong>BriefLens AI 英文研报溯源工作台</strong>。
           </p>
 
-          <div class="qr-folio-card">
+          <div class="qr-folio-card" style="border-radius:16px;background:var(--surface);border-color:var(--border);box-shadow:var(--shadow-card);">
             <img src="${profile.qrImage}" alt="Interactive Folio QR Code" />
             <div>
-              <div class="kicker" style="margin-bottom:4px;">ONLINE INTERACTIVE FOLIO · 扫码直达互动版</div>
-              <a href="${profile.folioUrl}" target="_blank" class="mono" style="font-size:13.8px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-position:from-font;text-underline-offset:4px;">
+              <div class="kicker" style="margin-bottom:4px;color:var(--accent-2);">ONLINE INTERACTIVE FOLIO &amp; AGENT STUDIO · 扫码直达</div>
+              <a href="${profile.folioUrl}" target="_blank" class="mono" style="font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-position:from-font;text-underline-offset:4px;">
                 ${profile.folioUrl}
               </a>
-              <div style="font-size:12px;color:var(--ink-muted);margin-top:5px;">
-                扫码直达 Folio 互动网页版，免下载直看 4 支 AI 配乐原片与交互计算器
+              <div style="font-size:11.8px;color:var(--ink-muted);margin-top:5px;">
+                免下载体验 4 支 AI 配乐原片 · BYD 计算器 · BrandPulse AI &amp; BriefLens AI 双工作台
               </div>
             </div>
           </div>
@@ -1305,16 +1651,17 @@ function buildDeckSlides() {
           <div class="kicker" style="margin-bottom:12px;">CONTACT &amp; AVAILABILITY</div>
           <div class="dossier-list">
             <div class="dossier-row"><span class="dossier-key">CANDIDATE</span><strong class="dossier-val">${profile.nameCn} · ${profile.nameEn}</strong></div>
-            <div class="dossier-row"><span class="dossier-key">TARGET</span><span class="dossier-val">品牌传播 · 整合营销 · 4A / 市场部实习</span></div>
+            <div class="dossier-row"><span class="dossier-key">TARGET</span><span class="dossier-val">4A / 品牌市场部 · AI 应用策略与产品实习</span></div>
             <div class="dossier-row"><span class="dossier-key">SCHEDULE</span><strong class="dossier-val">${profile.availability}</strong></div>
             <div class="dossier-row"><span class="dossier-key">PHONE</span><strong class="dossier-val mono tnum">${DISPLAY_PHONE_NOTE}</strong></div>
             <div class="dossier-row"><span class="dossier-key">EMAIL</span><a href="mailto:${profile.email}" class="dossier-val mono" style="font-weight:700;color:var(--ink);text-decoration:none;">${profile.email}</a></div>
+            <div class="dossier-row"><span class="dossier-key">AGENT STUDIO</span><a href="${profile.agentHubUrl}" target="_blank" class="dossier-val mono" style="font-weight:600;color:var(--accent-2);text-decoration:underline;">apps/ (BrandPulse · BriefLens) ↗</a></div>
             <div class="dossier-row"><span class="dossier-key">MASTER PLAN</span><span class="dossier-val">${profile.gradPlan}</span></div>
           </div>
         </div>
       </div>
 
-      ${slideFooter(13, 'CONTACT & AVAILABILITY')}
+      ${slideFooter(16, 'CONTACT & AVAILABILITY')}
     </section>
   `;
 }
@@ -1618,8 +1965,12 @@ function handleInitialHash() {
     goToSlide(8, true);
   } else if (h === '#case-crisis') {
     goToSlide(10, true);
-  } else if (h === '#track-record') {
+  } else if (h === '#case-brandpulse') {
     goToSlide(11, true);
+  } else if (h === '#case-brieflens') {
+    goToSlide(13, true);
+  } else if (h === '#track-record') {
+    goToSlide(14, true);
   }
 }
 handleInitialHash();
