@@ -1,59 +1,109 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="editorial">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>徐闻君 Wenjun Xu · 品牌传播与整合营销作品集</title>
-  <link rel="stylesheet" href="styles/folio.css" />
+  <meta name="description" content="徐闻君 (Wenjun Xu) 品牌传播、整合营销策划与 AIGC 音画生产流 16:9 作品集 — 墨尔本大学传媒本科。" />
+  <title>徐闻君 Wenjun Xu · 4A 编辑杂志作品集</title>
+  <link rel="stylesheet" href="styles/fonts.css" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/deck.css" />
 </head>
 <body>
-  <section id="folioSection" class="folio-section" aria-label="Wenjun Xu Interactive Portfolio Reel">
-    <!-- Minimal Top-Left Identity & Practical HR Shortcuts -->
-    <div class="folio-brand-chrome" data-chrome>
-      <div class="folio-wordmark">
-        <strong>徐闻君</strong>
-        <span>Wenjun Xu</span>
-      </div>
-      <div class="folio-chrome-actions">
-        <button id="openAboutBtn" class="chrome-btn" type="button">Profile</button>
-        <span class="chrome-dot" aria-hidden="true">·</span>
-        <a class="chrome-btn" href="output/徐闻君_作品集_4A编辑杂志版.pdf" download>16:9 PDF ↓</a>
-      </div>
+  <nav class="deck-toolbar" aria-label="作品集演示控制栏">
+    <span class="toolbar-brand">徐闻君 · PORTFOLIO</span>
+    <span class="toolbar-meta" id="slideCounter">01 / 13</span>
+    <div class="toolbar-nav">
+      <button type="button" id="prevSlideBtn" aria-label="上一页">↑</button>
+      <button type="button" id="nextSlideBtn" aria-label="下一页">↓</button>
     </div>
+    <button type="button" id="modeToggleBtn" title="切换单页放映 / 连续浏览">单页放映</button>
+    <button type="button" id="openScoringBtn" class="toolbar-cinema">▶ AI 配乐原片</button>
+    <a class="toolbar-primary" href="output/徐闻君_作品集_4A编辑杂志版.pdf" download>下载 16:9 PDF ↓</a>
+  </nav>
 
-    <!-- Top-Right Counter Chrome (Exact folio.md Section 16) -->
-    <div class="folio-counter" data-chrome>
-      <span class="folio-counter-num">
-        <span id="counterActive">01</span><span class="folio-counter-sep">/</span><span id="counterTotal">09</span>
-      </span>
-      <span class="folio-counter-line"></span>
-    </div>
+  <main id="deckRoot" class="deck-canvas"></main>
 
-    <!-- Left Column: Vertical Infinite Title Strip -->
-    <div class="title-wrapper">
-      <div id="titleStrip" class="title-strip"></div>
-    </div>
-
-    <!-- Right Column: Reversed Portrait Image/Video Strip -->
-    <div class="image-wrapper">
-      <div id="imageStrip" class="image-strip"></div>
-    </div>
-
-    <!-- Mix-Blend-Difference Cursor Ring -->
-    <div id="cursorRing" class="cursor-ring" aria-hidden="true">
-      <span>View</span>
-    </div>
-
-    <!-- Shared-Element FLIP Detail Mount -->
-    <div id="detailMount"></div>
-  </section>
-
-  <!-- Minimal Slide-Over About & Contact Drawer -->
-  <div id="aboutBackdrop" class="about-backdrop" data-no-wheel>
-    <aside id="aboutDrawer" class="about-drawer"></aside>
+  <!-- Keynote Presentation Bottom Progress & Arrows (Visible only in Presentation Mode) -->
+  <div class="present-hud" aria-hidden="true">
+    <div class="present-progress-track"><div id="presentProgressBar" class="present-progress-bar"></div></div>
+    <div class="present-hint">← / → 翻页 · 空格下一页 · ESC 退出全屏放映</div>
   </div>
 
-  <script src="vendor/gsap.min.js"></script>
-  <script type="module" src="js/folio-app.js"></script>
+  <!-- Dark Cinema 4-Cue Video + 0.1s Spotting Notes Modal (Screen-Only) -->
+  <div id="scoringModal" class="deck-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scoringModalTitle" hidden>
+    <div class="deck-modal cinema-modal">
+      <div class="deck-modal-head">
+        <div>
+          <div class="kicker" style="color:var(--cinema-accent);">CASE 02 · INTERACTIVE SONIC SHOWCASE</div>
+          <h3 id="scoringModalTitle" class="modal-title">AI 影视配乐成片与 0.1s 打点试听</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="关闭播放器">✕</button>
+      </div>
+      <div id="scoringTabs" class="modal-cue-tabs"></div>
+      <div class="scoring-player-grid">
+        <div class="scoring-video-col">
+          <video id="scoringVideo" controls playsinline preload="metadata"></video>
+          <div id="scoringCueConcept" class="scoring-concept"></div>
+          <div id="scoringStemList" class="scoring-stems"></div>
+        </div>
+        <div class="scoring-hits-col">
+          <div class="kicker" style="color:var(--cinema-accent);margin-bottom:8px;">CLICKABLE SPOTTING NOTES · 点击精准跳转</div>
+          <div id="scoringHitList" class="scoring-hit-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BYD 3-Year Savings & CO2 Interactive Calculator Modal (Screen-Only) -->
+  <div id="calcModal" class="deck-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="calcModalTitle" hidden>
+    <div class="deck-modal editorial-modal">
+      <div class="deck-modal-head">
+        <div>
+          <div class="kicker">CASE 01 · OWNED MICROSITE DEMO</div>
+          <h3 id="calcModalTitle" class="modal-title">BYD Australia 3 年省油与减碳实时计算器</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="关闭计算器">✕</button>
+      </div>
+      <div class="calc-modal-body">
+        <div class="calc-slider-group">
+          <div class="calc-slider-label">
+            <span>每周通勤里程（Weekly Distance）</span>
+            <strong id="calcKmVal" class="tnum">320 km / wk</strong>
+          </div>
+          <input id="calcKmInput" type="range" min="100" max="800" step="20" value="320" />
+        </div>
+        <div class="calc-slider-group">
+          <div class="calc-slider-label">
+            <span>当地无铅油价（Unleaded Petrol Price）</span>
+            <strong id="calcFuelVal" class="tnum">AUD $2.19 / L</strong>
+          </div>
+          <input id="calcFuelInput" type="range" min="1.60" max="2.80" step="0.05" value="2.19" />
+        </div>
+        <div class="calc-live-results">
+          <div class="calc-live-card focal">
+            <div class="kicker">3-YEAR FUEL SAVINGS</div>
+            <div id="calcOutSave3" class="calc-live-num tnum">AUD $6,645</div>
+            <div class="calc-live-sub">较同级 8.2L/100km 燃油 SUV 净省</div>
+          </div>
+          <div class="calc-live-card">
+            <div class="kicker">3-YEAR CO₂ REDUCED</div>
+            <div id="calcOutCo2" class="calc-live-num tnum">9.8 t</div>
+            <div class="calc-live-sub">减少尾气直接碳排放总量</div>
+          </div>
+          <div class="calc-live-card">
+            <div class="kicker">WEEKLY NET SAVING</div>
+            <div id="calcOutWeekly" class="calc-live-num tnum">$42.6 / wk</div>
+            <div class="calc-live-sub">基于澳洲家充 AUD $0.30/kWh 测算</div>
+          </div>
+        </div>
+        <p class="calc-modal-note">
+          创意策略示范：该微站计算器承接郊区加油站 “Pump Shock” 户外大屏流量，测算完成后引导用户预约 Westfield Bondi Junction 低压体验区试驾并沉淀第一方留资。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/deck-render.js"></script>
 </body>
 </html>

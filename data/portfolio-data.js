@@ -140,7 +140,7 @@ export const PORTFOLIO_DATA = {
         code: 'O',
         pillar: 'Owned Media · 自有生态',
         tactic: 'Westfield 低压体验区 + 省油计算器微站',
-        detail: '告别高压 4S 店，在核心商圈设科技探索区；官网上线实时“3 年省油与减碳计算器”，同步沉淀高意向第一方留资数据。',
+        detail: '告别高压 4S 店，核心商圈设探索区；官网上线实时“3 年省油减碳计算器”，同步沉淀第一方留资。',
         role: '体验转化 · 留资承接',
         footerNote: '漏斗职能 · 零压体验 + 第一方留资沉淀',
       },
@@ -242,7 +242,7 @@ export const PORTFOLIO_DATA = {
         stemsCount: 8,
         video: 'assets/videos/02_Dark_Knight_Scored.mp4',
         poster: 'assets/images/cues/cue-02-dark-knight.jpg',
-        concept: '低音重复固定音型（Ostinato）驱动追逐，在卡车翻转后于 00:42.0 刻意完全断音留给实景撞击音效，随后将能量转向心理威慑。',
+        concept: '低音重复固定音型（Ostinato）驱动追逐，在卡车翻转后于 00:42.0 刻意断音留给实景撞击音效，随后将能量转向心理威慑。',
         stems: [
           '01 Low Pulse & Changing Roots',
           '02 Short String Engine',
@@ -299,7 +299,7 @@ export const PORTFOLIO_DATA = {
         duration: '01:55.0',
         durationSec: 138,
         stemsCount: 8,
-        video: 'assets/videos/04_WALL_E_Scored.mp4',
+        video: 'assets/videos/04_WALL_E_Folio.mp4',
         poster: 'assets/images/cues/cue-04-walle.jpg',
         concept: '采用选择性 Mickey Mousing（只卡关键动作与反应而非满铺），以拨弦、马林巴与木管对话构建轻盈的机械幽默感与呼吸停顿。',
         stems: [
@@ -332,7 +332,7 @@ export const PORTFOLIO_DATA = {
     context: [
       { label: '外部环境', text: '澳洲银行业长期面临信任赤字；NAB 近期重返 Roy Morgan 全澳最受信赖品牌 Top 20，急需巩固长期稳健心智。' },
       { label: '内部痛点', text: '个人银行、企业银行与私人银行过往各自为战（Marketing Silos），导致消费者品牌体验割裂，削弱“心理可得性（Mental Availability）”。' },
-      { label: '核心目标', text: '在“More than Money”母品牌体系下统一全业务叙事，将 NAB 从“功能交易型机构”重塑为“贯穿人生各阶段的灵活伙伴”，并连接数字 App 自助与人工顾问服务。' },
+      { label: '核心目标', text: '在“More than Money”母品牌体系下统一全业务叙事，将 NAB 从“功能交易型机构”重塑为“贯穿人生各阶段的灵活伙伴”，并连接 App 自助与人工顾问服务。' },
     ],
     message: {
       coreIdea: '“Life is not a straight path.”',
@@ -436,11 +436,11 @@ export const PORTFOLIO_DATA = {
         org: '温州都市报 · 经济新闻中心实习生',
         role: '新闻采编 · 专题策划 · 新媒体运营',
         highlights: [
-          '参与社会、民生及经济新闻线索搜集与筛选，独立完成实地采访、撰稿、编辑与修订。',
+          '参与社会、民生及经济新闻线索筛选，独立完成实地采访、撰稿与编辑修订。',
           '协助“潮爸潮妈”等重点专题策划与落地，统筹素材整理、内容编排、实地拍摄及跨部门沟通。',
           '深度参与微信公众号与新闻客户端运营，负责排版发布与数据追踪，结合受众反馈优化标题、内容拆分与视觉呈现。',
         ],
-        slotNote: '可迁移能力：扎实的内容采写功底、专题统筹执行力与公众号/客户端数据复盘习惯。',
+        slotNote: '可迁移能力：扎实内容采写功底、专题统筹力与公众号/客户端数据复盘习惯。',
       },
       {
         badge: 'INDEPENDENT RESEARCH · UNIMELB',
@@ -451,7 +451,7 @@ export const PORTFOLIO_DATA = {
           '结合 Goffman 拟剧理论、平台治理与算法文化框架，采用 Walkthrough Method 系统走查小红书界面、注册引导与社区规则。',
           '设计半结构化深度访谈提纲，为品牌洞察小红书种草生态、博主“去广告感”与用户信任机制提供扎实方法论底座。',
         ],
-        slotNote: '可迁移能力：拆解平台算法机制与种草社区用户心理，精准赋能品牌小红书内容策略。',
+        slotNote: '可迁移能力：拆解平台算法机制与社区用户心理，精准赋能品牌小红书内容策略。',
       },
       {
         badge: 'EXCHANGE & TOOLKIT · 2026',
